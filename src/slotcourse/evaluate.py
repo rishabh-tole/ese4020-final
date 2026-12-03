@@ -33,6 +33,7 @@ from slotcourse.settings import load_settings
 log = logging.getLogger(__name__)
 
 CLUSTERING = ("C1", "C2", "C3")
+ORACLE = ("C1R",)  # C1 relabeled to the ground truth per frame (ceiling for linking)
 LEARNED = ("L1", "L2", "L3", "L4")
 NON_CAUSAL = ("L3", "L4")
 SAVED_LABEL_VIDEOS = 8
@@ -45,9 +46,13 @@ def _max_rss_gb() -> float:
 
 def make_segmenter(method: str, seed: int, settings: dict[str, Any], run_dir: Path | None):
     """Return (fn: uint8 videos -> pixel labels, metadata dict)."""
+    if method in ORACLE:
+        base, meta = make_segmenter("C1", seed, settings, run_dir)
+        return base, {**meta, "oracle": True}
     if method in CLUSTERING:
         ccfg = settings["clustering"]
-        pca = fit_pca(load_split("train").video, ccfg, seed=seed)
+        train = load_split("train")
+        pca = fit_pca(train.video[train.indices], ccfg, seed=seed)  # train split only, never val
         meta = {"params": 0, "train_minutes": 0.0, "pca_explained": float(pca.explained_variance_ratio.sum()),
                 "clustering": ccfg}
         return (lambda v: cluster_videos(method, v, pca, ccfg, seed=seed)), meta
@@ -74,6 +79,10 @@ def evaluate(method: str, seed: int, split: str, settings: dict[str, Any], run_d
 
     start = time.time()
     full_labels = segment(videos[:, :full])
+    if method in ORACLE:
+        from slotcourse.oracle import relabel_video
+
+        full_labels = np.stack([relabel_video(g, p) for g, p in zip(segs[:, :full], full_labels)])
     seg_minutes = (time.time() - start) / 60
     scores: dict[str, np.ndarray] = {}
     for length in lengths:
@@ -85,11 +94,11 @@ def evaluate(method: str, seed: int, split: str, settings: dict[str, Any], run_d
         for m in METRICS:
             scores[f"{m}_L{length}"] = np.asarray([s[m] for s in per_video], dtype=np.float64)
 
-    name = name or (method if method in CLUSTERING else f"{method}_seed{seed}")
+    name = name or (method if method in CLUSTERING + ORACLE else f"{method}_seed{seed}")
     out_dir = RESULTS_DIR / "scores" / split
     out_dir.mkdir(parents=True, exist_ok=True)
     np.savez(out_dir / f"{name}.npz", **scores, video_index=data.indices)
-    np.save(out_dir / f"{name}_labels.npy", full_labels[:SAVED_LABEL_VIDEOS])
+    np.save(out_dir / f"{name}_labels.npy", full_labels[:SAVED_LABEL_VIDEOS].astype(np.int16))
     info = {
         "method": method, "seed": seed, "split": split, "num_videos": len(data),
         "segment_minutes_24f": seg_minutes, "eval_minutes": (time.time() - start) / 60,
@@ -105,7 +114,7 @@ def evaluate(method: str, seed: int, split: str, settings: dict[str, Any], run_d
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--method", choices=CLUSTERING + LEARNED, required=True)
+    p.add_argument("--method", choices=CLUSTERING + ORACLE + LEARNED, required=True)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--split", choices=["val", "test"], default="test")
     p.add_argument("--run-dir", type=Path, default=None)

@@ -1,0 +1,263 @@
+\PassOptionsToPackage{numbers,compress}{natbib}
+\documentclass{article}
+\usepackage[final]{neurips_2025}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsmath,amsfonts}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+
+\makeatletter
+\renewcommand{\@noticestring}{ESE 4020 final project.}
+\makeatother
+
+\input{numbers.tex}
+\newcommand{\res}[2]{\csname r@#1@#2\endcsname}
+\newcommand{\mean}[2]{\csname m@#1@#2\endcsname}
+\newcommand{\dif}[3]{\csname d@#1@#2@#3\endcsname}
+
+\title{Do Slot-BERT's Ideas Improve Unsupervised Object\\Segmentation of MOVi-A Videos over K-means?}
+
+\author{Archisa Arora \quad Rishabh Tole \quad Rayna Budigelli \\ ESE 4020, University of Pennsylvania \\
+\texttt{\url{https://github.com/rishabh-tole/ese4020-final}}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Slot-BERT segments objects in video without labels using three ideas: a learned clustering bottleneck (slots),
+slots carried from frame to frame, and masked bidirectional reasoning over time. We ask whether these ideas still
+improve unsupervised object segmentation when each is rebuilt from methods taught in our course and compared against
+plain K-means. On MOVi-A, a synthetic dataset of short videos with ground-truth object masks, we climb a ladder from
+per-frame K-means to learned slot models, adding one idea at a time, and score each rung on 250 test videos with
+bootstrap confidence intervals. Carrying information across frames is what matters: warm-starting K-means from the
+previous frame raises video-level mean best overlap (mBO-V) from \mean{C1}{mbo_v} to \mean{C3}{mbo_v}, slightly
+above an oracle that links per-frame K-means segments using the true masks (\mean{C1R}{mbo_v}). Learning does not help on this
+data: a per-frame slot autoencoder gives mixed per-frame changes against K-means, and the recurrent slot model
+(mBO-V \mean{L2}{mbo_v}, 3 seeds) stays below temporal K-means.
+\end{abstract}
+
+\section{Introduction}
+Unsupervised object segmentation splits each frame of a video into regions that correspond to objects, without any
+labeled masks during training. For video, a useful segmentation must also be consistent over time: the segment that
+covers an object in frame 1 should cover the same object in frame 24. Slot-BERT~\cite{liao2026slotbert} reports
+strong results on surgical video by combining three ideas: (i) a learned clustering bottleneck in which a small set of
+``slots'' compete for image patches, (ii) recurrence, where each frame's slots start from the previous frame's, and
+(iii) a bidirectional transformer over each slot's track, trained by masking random frames.
+
+Two parts of Slot-BERT, slot attention~\cite{locatello2020slot} and the transformer, are not covered in our course. We
+replace each with its nearest course method (soft K-means and a bidirectional GRU), so the project tests Slot-BERT's
+\emph{ideas} rather than its exact architecture. The question matters because a simple method that already matches
+the learned model on clean data would make the extra machinery hard to justify there.
+
+\textbf{What we compare.} Each rung of a ladder adds one idea (Table~\ref{tab:ladder}). The course baseline is C1,
+K-means on each frame alone. C1$\to$C3 isolates what linking frames does without learning; C1$\to$L1 isolates what
+learning adds; L1$\to$L2 adds recurrence. An idea \emph{helps} if its rung raises mBO-V and the paired bootstrap
+interval for the difference excludes zero. The last two rungs, L3 (a masked bidirectional GRU over each slot's track)
+and L4 (L3 plus a slot-similarity penalty, our course-built Slot-BERT), are fully implemented; their tuning and
+three-seed runs are in progress and will be added for the final submission.
+
+\begin{table}[t]
+\caption{The ladder. Each rung adds one idea to the rung it builds on (C2 and C3 build on C1; L2 builds on L1).
+C1R is a reference row that uses ground truth, not a method.}
+\label{tab:ladder}
+\centering\small
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Rung & What it is \\
+\midrule
+C1 K-means (baseline) & K-means on PCA-reduced patch features, each frame alone \\
+C1R oracle-linked C1 & C1's segments, relinked per frame to the true objects (ceiling) \\
+C2 Hierarchical & Same features, Ward clustering, each frame alone \\
+C3 Temporal K-means & C1, with frame $t$'s centroids initialized from frame $t{-}1$'s \\
+L1 Slot autoencoder & MLP encoder $\to$ soft K-means slots $\to$ MLP decoder, each frame alone \\
+L2 + recurrence & L1 with slots carried from frame to frame \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Related work}
+\textbf{Object-centric learning.} Slot attention~\cite{locatello2020slot} groups image features into slots with an
+iterative, softmax-normalized update that is closely related to soft K-means; it builds on earlier iterative
+decomposition models such as MONet~\cite{burgess2019monet} and IODINE~\cite{greff2019iodine}. SAVi~\cite{kipf2022savi}
+extends slots to video by initializing each frame's slots from the previous frame's, the recurrence our L2 mimics.
+DINOSAUR~\cite{seitzer2023dinosaur} and VideoSAUR~\cite{zadaianchuk2023videosaur} reconstruct self-supervised
+features rather than pixels to scale to real images and video. Slot-BERT~\cite{liao2026slotbert} adds a bidirectional
+temporal transformer trained with masking, in the spirit of BERT~\cite{devlin2019bert}, and a slot-contrastive loss.
+\textbf{Clustering baselines.} K-means~\cite{lloyd1982} with k-means++ seeding~\cite{arthur2007kmeanspp} and Ward
+agglomerative clustering~\cite{ward1963} are the classical ways to group pixels; superpixel methods such as
+SLIC~\cite{achanta2012slic} are K-means on colour and position, close to our C1. Object-centric papers usually compare
+against other learned models; we instead ask how far the classical baseline goes on the same input.
+
+\section{Data}
+\textbf{Source.} We use MOVi-A from Kubric~\cite{greff2022kubric}, Apache 2.0 licence
+(\url{https://github.com/google-research/kubric/tree/main/challenges/movi}). Each video shows 3 to 10 simple shapes
+moving on a gray floor, with a ground-truth instance mask per frame. We read the public TFDS shards of the
+$128\times128$ version directly from Google Cloud Storage. The data are synthetic and contain no personal data.
+
+\textbf{Size and shape.} For a laptop budget we use 64 of the 512 training shards. Each video has 24 frames, which we
+downsample to $64\times64$ (frames by $2\times2$ averaging, masks by nearest neighbour). Each frame is cut into
+$2\times2$ patches, giving $32\times32=1{,}024$ patches per frame, each described by 14 numbers: 12 RGB values plus its
+row and column. Every method sees exactly this input and outputs one segment label per patch. Ground-truth masks are
+used only for scoring and model selection, never for training.
+
+\textbf{Split.} We split by video with a fixed seed (4020): 971 training videos and 242 validation videos, both from
+the official training split, and 250 test videos (the official validation split), scored once at the end.
+
+\section{Method}
+\textbf{Baseline (C1): K-means.} For each frame, the 14 patch features are standardized (row and column scaled by a
+position weight $w$), projected onto the top $p$ principal components, and clustered into $K$ groups by K-means
+(k-means++ seeding, up to 50 Lloyd iterations). The scaler and PCA are fitted on 2,000 random training frames.
+Cluster IDs are unrelated from one frame to the next.
+
+\textbf{Clustering comparisons (C2, C3).} C2 replaces K-means with Ward clustering on the same features. C3 initializes
+each frame's centroids from the previous frame's final centroids, so cluster $k$ in frame $t$ descends from cluster
+$k$ in frame $t{-}1$ and IDs carry across frames without learning.
+
+\textbf{Reference (C1R).} To give C1's mBO-V a scale, C1R keeps C1's per-frame segments but, in every frame, matches
+them one-to-one to the true objects (background included) with the Hungarian algorithm on IoU and gives each matched
+segment its object's ID. Per-frame scores equal C1's; mBO-V is roughly the most any method that only links C1's
+segments across frames can reach.
+
+\textbf{Learned rungs (L1, L2).} A per-patch MLP maps each patch to a 32-dimensional key $z_i$. A soft K-means layer,
+our stand-in for slot attention, assigns patch $i$ to slot $k$ with weight
+$a_{ik} = \exp(-\beta\|z_i-\mu_k\|^2)/\sum_j \exp(-\beta\|z_i-\mu_j\|^2)$, with learned inverse temperature $\beta$,
+and sets each slot to the weighted mean of its keys (3 iterations, k-means++ initial slots). A spatial-broadcast MLP
+decoder reconstructs each patch as $\sum_k a_{ik}\,\mathrm{dec}(\mu_k, \mathrm{pos}_i)$, and the model is trained to
+minimize pixel reconstruction error, an autoencoder whose bottleneck is the slots. The segmentation is each patch's
+most likely slot. L2 initializes frame $t$'s slots from frame $t{-}1$'s (2 iterations). Both use Adam (learning rate
+$10^{-4}$, as in Slot-BERT), batch size 8 and random 6-frame windows; evaluation uses all 24 frames. Each model has 88k
+parameters.
+
+\textbf{Tuning.} \emph{C1 to C3} share features so that C1$\to$C3 isolates linking. We tune $K\in\{6,8,11,14\}$,
+$p\in\{3,6,10,14\}$ and $w\in\{0.5,1,2\}$ (48 settings) by 5-fold cross-validation \emph{inside the 971 training
+videos}: the scaler and PCA are fitted on four folds and the setting is scored on the fifth. Because the first-draft
+test run had already shown us test videos, no choice uses test scores. \emph{Selection metric.} We use one metric
+for every choice: validation mBO-V, the primary metric, because the paper's question is about consistency over
+time. Per-frame C1 has near-constant mBO-V, so the shared features are selected by C3's mBO-V. The chosen setting is
+$K=14$, $p=3$, $w=0.5$ (C3 CV mBO-V 35.3 versus 32.0 at the defaults $K=11$, $p=6$, $w=1$). Because of our deadline,
+the CV grid was stopped after two complete folds, so the selection averages two folds, not five.
+\emph{L1, L2.} Training length is chosen on the 242 validation videos: an 8,000-step L2 run reached validation mBO-V
+29.3 at 2,000 steps and then stayed between 27 and 29, so all learned runs use 2,000 steps (under 10 minutes each).
+The learned rungs keep $K=11$ slots.
+
+\section{Experimental setup}
+\textbf{Metrics.} All metrics ignore the background and are reported $\times100$. FG-ARI is the adjusted Rand index
+between predicted segments and true objects, per frame, averaged over frames. mBO-F is, for each object, the IoU of
+its best-matching segment, averaged over objects and frames. \textbf{mBO-V}, our primary metric, is the same over the
+whole video volume, so a segment that switches objects mid-video is penalized. FG-ARI-V is FG-ARI over the volume.
+We also report parameters and minutes per run. The metric code scores 100 on true masks (unit tested).
+
+\textbf{Validation.} Hyperparameters come from cross-validation inside the training videos (C1--C3) or the
+validation videos (L1, L2), never from the test videos.
+
+\textbf{Error bars.} Each method gives one score per test video. We resample the 250 test videos with replacement
+1,000 times and report the mean with a 95\% percentile interval. For rung-to-rung differences we use a paired
+bootstrap on the same resampled videos. Learned rungs are run with 3 seeds; per-video scores are averaged over seeds,
+and we report each seed's mean mBO-V and their standard deviation.
+
+\section{Results}
+\input{table.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[height=6.2cm]{overlays.png}\hfill
+\includegraphics[height=5.0cm]{mbo_v_vs_length.png}
+\caption{Left: one test video at frames 0, 8, 16, 23; rows show the input, ground truth and each rung's segments
+(colour = segment ID, so a colour change on one object is an ID switch). Right: test mBO-V against evaluation length
+(95\% bootstrap intervals); per-frame rungs fall towards zero as videos get longer; linked rungs (C1R, C3, L2) fall only about 2 points from 6 to 24 frames.}
+\label{fig:qual}
+\end{figure}
+
+Table~\ref{tab:results} gives the ladder on the 250 test videos and Table~\ref{tab:diffs} the paired differences.
+
+\textbf{Linking frames is what matters, and K-means does it as well as the oracle.} Per-frame rungs (C1, C2,
+L1) score near zero on mBO-V: their segment IDs are arbitrary across frames. Warm-starting K-means (C3) raises mBO-V by
+\dif{C1}{C3}{mbo_v}, which reaches \mean{C3}{mbo_v} against the oracle-linked ceiling of \mean{C1R}{mbo_v}
+(C1R$-$C3: \dif{C3}{C1R}{mbo_v}). C3 even edges past the ceiling because warm starts also change the segments
+themselves (mBO-F \dif{C1}{C3}{mbo_f} over C1): each frame's clustering starts from a good solution instead of a
+random k-means++ draw. A free, unlearned linking rule therefore recovers all of what perfect linking of per-frame
+K-means segments could give. Replacing K-means by Ward clustering (C2) raises the per-frame scores slightly
+(mBO-F \dif{C1}{C2}{mbo_f}, interval excludes zero) but, like C1, leaves mBO-V near zero.
+
+\textbf{Learning alone gives no clear gain over K-means.} Against the tuned C1, L1 changes FG-ARI by
+\dif{C1}{L1}{fg_ari} but mBO-F by \dif{C1}{L1}{mbo_f} (both intervals exclude zero, in opposite directions): its segments group pixels slightly better by the Rand index
+but cover individual objects worse. On MOVi-A's flat colours, a learned per-patch embedding has little to add over
+standardized pixels and PCA.
+
+\textbf{Recurrence helps the learned model but does not overtake temporal K-means on the primary metric.} L2
+raises mBO-V over L1 by \dif{L1}{L2}{mbo_v}, far outside the interval. Against C3, L2 is lower on mBO-V by
+\dif{C3}{L2}{mbo_v} and on mBO-F by \dif{C3}{L2}{mbo_f}, but slightly higher on the Rand-index scores (FG-ARI
+\dif{C3}{L2}{fg_ari}, FG-ARI-V \dif{C3}{L2}{fg_ari_v}); all four intervals exclude zero. L2 therefore tracks
+groups of pixels consistently but covers whole objects less well than C3. The three L2 seeds give mean mBO-V of
+\csname s@L2\endcsname; the seed spread is much smaller than the 8-point gap to C3.
+
+\textbf{Cost.} C1 and C3 run in seconds on a CPU with no parameters; each learned run takes several minutes of GPU time.
+
+\section{Limitations}
+MOVi-A is synthetic, with flat colours and a plain floor, so colour and position alone separate objects well; the
+conclusions may not hold on textured or real video. We use 64 of 512 training shards, small models (88k parameters)
+and 2,000 training steps. The learned rungs keep $K=11$ while the tuned clustering rungs use $K=14$, so part of the
+C3--L2 gap may come from $K$. The clustering CV finished two of five folds. For the first draft we scored C1 and L1 on the test set once with
+default settings, before any tuning; no later choice used test scores, but the test set was not untouched.
+Only one video length (24 frames) enters the main comparison, and all claims are about MOVi-A at $64\times64$. Model selection uses ground-truth masks,
+so it is supervised even though the methods are not. Our stand-ins (soft K-means, no transformer) test Slot-BERT's
+ideas, not its architecture. We do not
+compare with published MOVi numbers, as input, model size and budget differ.
+
+\section{Remaining work: L3 and L4}
+The masked-BiGRU rung (L3) and the slot-penalty rung (L4) complete the ladder and test Slot-BERT's remaining idea,
+bidirectional reasoning over time. Both are implemented and tested in our code, and their runs are in progress:
+choosing the mask ratio ($\{0.15,0.3,0.5\}$) and penalty weight ($\lambda\in\{0.01,0.1,1\}$) on the validation
+videos, then three seeds each at the same 2,000-step budget, scored once on the test videos with paired differences
+against L2 and C3. We will add them to Tables~\ref{tab:results} and~\ref{tab:diffs} for the final submission. Given
+that C3 already reaches the oracle ceiling for linking, the open question for L3/L4 is whether bidirectional context
+can improve the segments themselves rather than their linking.
+
+\section{Conclusion}
+\textbf{Answer to the question: only partly.} Of Slot-BERT's ideas we could test, recurrence (carrying slots across
+frames) clearly raises mBO-V, but the learned bottleneck does not beat K-means, and the recurrent slot model stays
+below simply warm-starting K-means. On MOVi-A, Slot-BERT's temporal idea, carrying slots across frames, is what raises video-level segmentation quality,
+but a non-learned version of it (temporal K-means) already matches the oracle ceiling for linking and is not beaten by our
+learned slot models. On this data, plain K-means with frame-to-frame warm starts is a strong baseline that learned
+object-centric models should be required to beat.
+
+\begin{ack}
+\textbf{Contributions.} Rayna Budigelli: data pipeline, patch features, PCA, clustering rungs C1--C3, metrics and
+bootstrap. Archisa Arora: slot autoencoder (L1, L2), training loop, logging and cost benchmarks. Rishabh Tole:
+temporal model (BiGRU, frame masking, slot penalty for L3, L4) and hyperparameter tuning. All authors wrote the paper.
+\textbf{AI use statement.} We used Claude (Anthropic) through Claude Code for code generation, debugging, running
+experiment scripts and copy-editing the manuscript. All experimental results were checked and verified by the authors.
+\end{ack}
+
+\small
+\begin{thebibliography}{99}
+\bibitem{liao2026slotbert} G. Liao, M. Jogan, M. Hussing, K. Nakahashi, K. Yasufuku, A. Madani, E. Eaton, and
+D. A. Hashimoto. Slot-BERT: Self-supervised object discovery in surgical video. \emph{Medical Image Analysis}, 2026.
+arXiv:2501.12477.
+\bibitem{locatello2020slot} F. Locatello et al. Object-centric learning with slot attention. In \emph{NeurIPS}, 2020.
+\bibitem{burgess2019monet} C. P. Burgess et al. MONet: Unsupervised scene decomposition and representation.
+arXiv:1901.11390, 2019.
+\bibitem{greff2019iodine} K. Greff et al. Multi-object representation learning with iterative variational inference.
+In \emph{ICML}, 2019.
+\bibitem{kipf2022savi} T. Kipf et al. Conditional object-centric learning from video. In \emph{ICLR}, 2022.
+\bibitem{seitzer2023dinosaur} M. Seitzer et al. Bridging the gap to real-world object-centric learning. In
+\emph{ICLR}, 2023.
+\bibitem{zadaianchuk2023videosaur} A. Zadaianchuk, M. Seitzer, and G. Martius. Object-centric learning for real-world
+videos by predicting temporal feature similarities. In \emph{NeurIPS}, 2023.
+\bibitem{devlin2019bert} J. Devlin, M.-W. Chang, K. Lee, and K. Toutanova. BERT: Pre-training of deep bidirectional
+transformers for language understanding. In \emph{NAACL}, 2019.
+\bibitem{lloyd1982} S. Lloyd. Least squares quantization in PCM. \emph{IEEE Trans. Information Theory}, 1982.
+\bibitem{arthur2007kmeanspp} D. Arthur and S. Vassilvitskii. k-means++: The advantages of careful seeding. In
+\emph{SODA}, 2007.
+\bibitem{ward1963} J. H. Ward. Hierarchical grouping to optimize an objective function. \emph{JASA}, 1963.
+\bibitem{achanta2012slic} R. Achanta et al. SLIC superpixels compared to state-of-the-art superpixel methods.
+\emph{IEEE TPAMI}, 2012.
+\bibitem{greff2022kubric} K. Greff et al. Kubric: A scalable dataset generator. In \emph{CVPR}, 2022.
+\end{thebibliography}
+\end{document}

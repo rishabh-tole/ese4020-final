@@ -1,0 +1,49 @@
+2026-11-30 23:16:57,166 INFO L2 seed 0: 88365 params, 971 train videos, device mps
+2026-11-30 23:17:11,689 INFO step 250 {'minutes': 0.242, 'recon': 0.0023, 'loss': 0.0023}
+2026-11-30 23:17:24,909 INFO step 500 {'minutes': 0.4477, 'recon': 0.0013, 'loss': 0.0013, 'val_fg_ari': 0.2877, 'val_fg_ari_v': 0.2237, 'val_mbo_f': 0.2205, 'val_mbo_v': 0.1797}
+2026-11-30 23:17:37,370 INFO step 750 {'minutes': 0.6701, 'recon': 0.0009, 'loss': 0.0009}
+2026-11-30 23:17:51,177 INFO step 1000 {'minutes': 0.887, 'recon': 0.0006, 'loss': 0.0006, 'val_fg_ari': 0.4137, 'val_fg_ari_v': 0.3564, 'val_mbo_f': 0.3119, 'val_mbo_v': 0.2581}
+2026-11-30 23:18:04,356 INFO step 1250 {'minutes': 1.1198, 'recon': 0.0007, 'loss': 0.0007}
+2026-11-30 23:18:19,352 INFO step 1500 {'minutes': 1.3554, 'recon': 0.0005, 'loss': 0.0005, 'val_fg_ari': 0.4239, 'val_fg_ari_v': 0.3715, 'val_mbo_f': 0.3236, 'val_mbo_v': 0.2742}
+2026-11-30 23:18:33,216 INFO step 1750 {'minutes': 1.6008, 'recon': 0.0006, 'loss': 0.0006}
+2026-11-30 23:18:47,723 INFO step 2000 {'minutes': 1.8299, 'recon': 0.0007, 'loss': 0.0007, 'val_fg_ari': 0.4513, 'val_fg_ari_v': 0.4015, 'val_mbo_f': 0.3415, 'val_mbo_v': 0.2926}
+2026-11-30 23:19:01,304 INFO step 2250 {'minutes': 2.069, 'recon': 0.0006, 'loss': 0.0006}
+2026-11-30 23:19:16,087 INFO step 2500 {'minutes': 2.3001, 'recon': 0.0007, 'loss': 0.0007, 'val_fg_ari': 0.4315, 'val_fg_ari_v': 0.3794, 'val_mbo_f': 0.3327, 'val_mbo_v': 0.2799}
+2026-11-30 23:19:30,064 INFO step 2750 {'minutes': 2.5483, 'recon': 0.0008, 'loss': 0.0008}
+2026-11-30 23:19:44,628 INFO step 3000 {'minutes': 2.7778, 'recon': 0.0008, 'loss': 0.0008, 'val_fg_ari': 0.4207, 'val_fg_ari_v': 0.3704, 'val_mbo_f': 0.3294, 'val_mbo_v': 0.2795}
+2026-11-30 23:19:58,909 INFO step 3250 {'minutes': 3.029, 'recon': 0.0007, 'loss': 0.0007}
+2026-11-30 23:20:14,620 INFO step 3500 {'minutes': 3.2761, 'recon': 0.0005, 'loss': 0.0005, 'val_fg_ari': 0.4266, 'val_fg_ari_v': 0.3793, 'val_mbo_f': 0.3336, 'val_mbo_v': 0.284}
+2026-11-30 23:20:29,460 INFO step 3750 {'minutes': 3.5382, 'recon': 0.0006, 'loss': 0.0006}
+2026-11-30 23:20:44,369 INFO step 4000 {'minutes': 3.7732, 'recon': 0.0006, 'loss': 0.0006, 'val_fg_ari': 0.4232, 'val_fg_ari_v': 0.3713, 'val_mbo_f': 0.3365, 'val_mbo_v': 0.2869}
+2026-11-30 23:20:59,666 INFO step 4250 {'minutes': 4.0417, 'recon': 0.0006, 'loss': 0.0006}
+2026-11-30 23:21:14,984 INFO step 4500 {'minutes': 4.2833, 'recon': 0.0008, 'loss': 0.0008, 'val_fg_ari': 0.4197, 'val_fg_ari_v': 0.3662, 'val_mbo_f': 0.3253, 'val_mbo_v': 0.2683}
+2026-11-30 23:21:29,390 INFO step 4750 {'minutes': 4.5371, 'recon': 0.0004, 'loss': 0.0004}
+2026-11-30 23:21:43,743 INFO step 5000 {'minutes': 4.7634, 'recon': 0.0007, 'loss': 0.0007, 'val_fg_ari': 0.4414, 'val_fg_ari_v': 0.3921, 'val_mbo_f': 0.3356, 'val_mbo_v': 0.2837}
+2026-11-30 23:21:57,192 INFO step 5250 {'minutes': 5.0004, 'recon': 0.0006, 'loss': 0.0006}
+2026-11-30 23:22:11,699 INFO step 5500 {'minutes': 5.2282, 'recon': 0.0008, 'loss': 0.0008, 'val_fg_ari': 0.4459, 'val_fg_ari_v': 0.3955, 'val_mbo_f': 0.3456, 'val_mbo_v': 0.291}
+2026-11-30 23:22:25,373 INFO step 5750 {'minutes': 5.4701, 'recon': 0.0005, 'loss': 0.0005}
+2026-11-30 23:22:39,508 INFO step 6000 {'minutes': 5.6912, 'recon': 0.0008, 'loss': 0.0008, 'val_fg_ari': 0.4312, 'val_fg_ari_v': 0.3762, 'val_mbo_f': 0.3344, 'val_mbo_v': 0.2792}
+2026-11-30 23:22:53,503 INFO step 6250 {'minutes': 5.9389, 'recon': 0.0008, 'loss': 0.0008}
+2026-11-30 23:23:08,720 INFO step 6500 {'minutes': 6.1792, 'recon': 0.0007, 'loss': 0.0007, 'val_fg_ari': 0.4379, 'val_fg_ari_v': 0.384, 'val_mbo_f': 0.3396, 'val_mbo_v': 0.2834}
+2026-11-30 23:23:23,299 INFO step 6750 {'minutes': 6.4355, 'recon': 0.0005, 'loss': 0.0005}
+2026-11-30 23:23:38,871 INFO step 7000 {'minutes': 6.6789, 'recon': 0.0008, 'loss': 0.0008, 'val_fg_ari': 0.4297, 'val_fg_ari_v': 0.3783, 'val_mbo_f': 0.3421, 'val_mbo_v': 0.2863}
+2026-11-30 23:23:53,595 INFO step 7250 {'minutes': 6.9405, 'recon': 0.0008, 'loss': 0.0008}
+2026-11-30 23:24:08,679 INFO step 7500 {'minutes': 7.1784, 'recon': 0.0008, 'loss': 0.0008, 'val_fg_ari': 0.4369, 'val_fg_ari_v': 0.3864, 'val_mbo_f': 0.3392, 'val_mbo_v': 0.2841}
+2026-11-30 23:24:22,838 INFO step 7750 {'minutes': 7.4279, 'recon': 0.0005, 'loss': 0.0005}
+2026-11-30 23:24:37,894 INFO step 8000 {'minutes': 7.664, 'recon': 0.0006, 'loss': 0.0006, 'val_fg_ari': 0.4463, 'val_fg_ari_v': 0.3878, 'val_mbo_f': 0.3416, 'val_mbo_v': 0.2855}
+2026-11-30 23:24:37,912 INFO done in 7.7 min -> /Users/archisaarora/College/ESE4020/ese4020-final/results/runs/L2-curve_seed0
+2026-11-30 23:24:40,882 INFO L1 seed 0: 88365 params, 971 train videos, device mps
+2026-11-30 23:24:56,717 INFO step 250 {'minutes': 0.2639, 'recon': 0.0022, 'loss': 0.0022}
+2026-11-30 23:25:13,447 INFO step 500 {'minutes': 0.5207, 'recon': 0.0011, 'loss': 0.0011, 'val_fg_ari': 0.3868, 'val_fg_ari_v': 0.025, 'val_mbo_f': 0.2848, 'val_mbo_v': 0.027}
+2026-11-30 23:25:29,554 INFO step 750 {'minutes': 0.8112, 'recon': 0.0008, 'loss': 0.0008}
+2026-11-30 23:25:46,128 INFO step 1000 {'minutes': 1.0645, 'recon': 0.0006, 'loss': 0.0006, 'val_fg_ari': 0.423, 'val_fg_ari_v': 0.0267, 'val_mbo_f': 0.3201, 'val_mbo_v': 0.0275}
+2026-11-30 23:26:00,879 INFO step 1250 {'minutes': 1.3333, 'recon': 0.0007, 'loss': 0.0007}
+2026-11-30 23:26:16,781 INFO step 1500 {'minutes': 1.5779, 'recon': 0.0005, 'loss': 0.0005, 'val_fg_ari': 0.4277, 'val_fg_ari_v': 0.0266, 'val_mbo_f': 0.329, 'val_mbo_v': 0.0278}
+2026-11-30 23:26:31,687 INFO step 1750 {'minutes': 1.8467, 'recon': 0.0006, 'loss': 0.0006}
+2026-11-30 23:26:47,382 INFO step 2000 {'minutes': 2.0914, 'recon': 0.0006, 'loss': 0.0006, 'val_fg_ari': 0.4245, 'val_fg_ari_v': 0.0242, 'val_mbo_f': 0.3308, 'val_mbo_v': 0.027}
+2026-11-30 23:27:02,454 INFO step 2250 {'minutes': 2.3595, 'recon': 0.0005, 'loss': 0.0005}
+2026-11-30 23:27:19,756 INFO step 2500 {'minutes': 2.6297, 'recon': 0.0006, 'loss': 0.0006, 'val_fg_ari': 0.4351, 'val_fg_ari_v': 0.0236, 'val_mbo_f': 0.3413, 'val_mbo_v': 0.0272}
+2026-11-30 23:27:35,254 INFO step 2750 {'minutes': 2.9062, 'recon': 0.0008, 'loss': 0.0008}
+2026-11-30 23:27:51,397 INFO step 3000 {'minutes': 3.1563, 'recon': 0.0008, 'loss': 0.0008, 'val_fg_ari': 0.4352, 'val_fg_ari_v': 0.0239, 'val_mbo_f': 0.3478, 'val_mbo_v': 0.0274}
+2026-11-30 23:28:06,531 INFO step 3250 {'minutes': 3.4275, 'recon': 0.0006, 'loss': 0.0006}
+2026-11-30 23:28:22,939 INFO step 3500 {'minutes': 3.6822, 'recon': 0.0004, 'loss': 0.0004, 'val_fg_ari': 0.4343, 'val_fg_ari_v': 0.026, 'val_mbo_f': 0.3534, 'val_mbo_v': 0.0274}

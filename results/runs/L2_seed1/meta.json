@@ -1,0 +1,9 @@
+{
+  "variant": "L2",
+  "seed": 1,
+  "params": 88365,
+  "train_minutes": 6.622171068191529,
+  "peak_memory_gb": 2.331869184,
+  "device": "mps",
+  "train_videos": 971
+}

@@ -1,0 +1,43 @@
+2026-11-30 23:28:34,866 INFO L1 seed 1: 88365 params, 971 train videos, device mps
+2026-11-30 23:28:39,117 INFO step 50 {'minutes': 0.0708, 'recon': 0.0968, 'loss': 0.0968}
+2026-11-30 23:28:49,043 INFO step 100 {'minutes': 0.2363, 'recon': 0.0196, 'loss': 0.0196}
+2026-11-30 23:28:58,466 INFO step 150 {'minutes': 0.3933, 'recon': 0.0038, 'loss': 0.0038}
+2026-11-30 23:29:09,130 INFO step 200 {'minutes': 0.5711, 'recon': 0.0023, 'loss': 0.0023}
+2026-11-30 23:29:19,325 INFO step 250 {'minutes': 0.741, 'recon': 0.0014, 'loss': 0.0014}
+2026-11-30 23:29:29,075 INFO step 300 {'minutes': 0.9035, 'recon': 0.0012, 'loss': 0.0012}
+2026-11-30 23:29:39,090 INFO step 350 {'minutes': 1.0704, 'recon': 0.0017, 'loss': 0.0017}
+2026-11-30 23:29:52,775 INFO step 400 {'minutes': 1.2985, 'recon': 0.0012, 'loss': 0.0012}
+2026-11-30 23:30:05,105 INFO step 450 {'minutes': 1.504, 'recon': 0.0014, 'loss': 0.0014}
+2026-11-30 23:30:16,599 INFO step 500 {'minutes': 1.6955, 'recon': 0.0009, 'loss': 0.0009}
+2026-11-30 23:30:25,904 INFO step 550 {'minutes': 1.8506, 'recon': 0.001, 'loss': 0.001}
+2026-11-30 23:30:35,323 INFO step 600 {'minutes': 2.0076, 'recon': 0.0011, 'loss': 0.0011}
+2026-11-30 23:30:44,903 INFO step 650 {'minutes': 2.1673, 'recon': 0.0014, 'loss': 0.0014}
+2026-11-30 23:30:54,702 INFO step 700 {'minutes': 2.3306, 'recon': 0.0015, 'loss': 0.0015}
+2026-11-30 23:31:04,331 INFO step 750 {'minutes': 2.4911, 'recon': 0.0012, 'loss': 0.0012}
+2026-11-30 23:31:13,760 INFO step 800 {'minutes': 2.6482, 'recon': 0.0014, 'loss': 0.0014}
+2026-11-30 23:31:23,208 INFO step 850 {'minutes': 2.8057, 'recon': 0.0014, 'loss': 0.0014}
+2026-11-30 23:31:32,644 INFO step 900 {'minutes': 2.963, 'recon': 0.0007, 'loss': 0.0007}
+2026-11-30 23:31:42,030 INFO step 950 {'minutes': 3.1194, 'recon': 0.0006, 'loss': 0.0006}
+2026-11-30 23:31:53,233 INFO step 1000 {'minutes': 3.2769, 'recon': 0.0009, 'loss': 0.0009, 'val_fg_ari': 0.3531, 'val_fg_ari_v': 0.0226, 'val_mbo_f': 0.2412, 'val_mbo_v': 0.025}
+2026-11-30 23:32:02,233 INFO step 1050 {'minutes': 3.4561, 'recon': 0.0007, 'loss': 0.0007}
+2026-11-30 23:32:11,588 INFO step 1100 {'minutes': 3.612, 'recon': 0.0009, 'loss': 0.0009}
+2026-11-30 23:32:20,928 INFO step 1150 {'minutes': 3.7677, 'recon': 0.0006, 'loss': 0.0006}
+2026-11-30 23:32:30,272 INFO step 1200 {'minutes': 3.9234, 'recon': 0.001, 'loss': 0.001}
+2026-11-30 23:32:39,575 INFO step 1250 {'minutes': 4.0785, 'recon': 0.0007, 'loss': 0.0007}
+2026-11-30 23:32:48,739 INFO step 1300 {'minutes': 4.2312, 'recon': 0.0007, 'loss': 0.0007}
+2026-11-30 23:32:57,883 INFO step 1350 {'minutes': 4.3836, 'recon': 0.0009, 'loss': 0.0009}
+2026-11-30 23:33:07,839 INFO step 1400 {'minutes': 4.5495, 'recon': 0.0005, 'loss': 0.0005}
+2026-11-30 23:33:17,878 INFO step 1450 {'minutes': 4.7169, 'recon': 0.0009, 'loss': 0.0009}
+2026-11-30 23:33:27,497 INFO step 1500 {'minutes': 4.8772, 'recon': 0.0006, 'loss': 0.0006}
+2026-11-30 23:33:36,814 INFO step 1550 {'minutes': 5.0325, 'recon': 0.0007, 'loss': 0.0007}
+2026-11-30 23:33:46,136 INFO step 1600 {'minutes': 5.1878, 'recon': 0.0007, 'loss': 0.0007}
+2026-11-30 23:33:55,746 INFO step 1650 {'minutes': 5.348, 'recon': 0.0006, 'loss': 0.0006}
+2026-11-30 23:34:05,153 INFO step 1700 {'minutes': 5.5048, 'recon': 0.0005, 'loss': 0.0005}
+2026-11-30 23:34:14,691 INFO step 1750 {'minutes': 5.6637, 'recon': 0.0007, 'loss': 0.0007}
+2026-11-30 23:34:24,713 INFO step 1800 {'minutes': 5.8308, 'recon': 0.0007, 'loss': 0.0007}
+2026-11-30 23:34:34,628 INFO step 1850 {'minutes': 5.996, 'recon': 0.0007, 'loss': 0.0007}
+2026-11-30 23:34:44,941 INFO step 1900 {'minutes': 6.1679, 'recon': 0.0008, 'loss': 0.0008}
+2026-11-30 23:34:54,163 INFO step 1950 {'minutes': 6.3216, 'recon': 0.0006, 'loss': 0.0006}
+2026-11-30 23:35:05,088 INFO step 2000 {'minutes': 6.48, 'recon': 0.0006, 'loss': 0.0006, 'val_fg_ari': 0.4333, 'val_fg_ari_v': 0.0281, 'val_mbo_f': 0.3098, 'val_mbo_v': 0.0257}
+2026-11-30 23:35:05,170 INFO done in 6.5 min -> /Users/archisaarora/College/ESE4020/ese4020-final/results/runs/L1_seed1
+2026-11-30 23:35:16,233 INFO L1_seed1 on test (250 videos): {'fg_ari_L24': 41.3, 'fg_ari_v_L24': 2.6, 'mbo_f_L24': 30.8, 'mbo_v_L24': 2.7}

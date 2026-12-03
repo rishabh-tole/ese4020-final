@@ -26,10 +26,10 @@ from slotcourse.data.dataset import load_split  # noqa: E402
 
 log = logging.getLogger(__name__)
 
-LADDER = ("C1", "C2", "C3", "L1", "L2", "L3", "L4")
-RUNGS = (("C1", "C2"), ("C1", "C3"), ("C1", "L1"), ("L1", "L2"), ("L2", "L3"), ("L3", "L4"), ("C3", "L4"))
+LADDER = ("C1", "C1R", "C2", "C3", "L1", "L2", "L3", "L4")
+RUNGS = (("C1", "C2"), ("C1", "C3"), ("C3", "C1R"), ("C1", "L1"), ("L1", "L2"), ("C3", "L2"), ("L2", "L3"), ("L3", "L4"), ("C3", "L4"))
 TABLE_METRICS = ("fg_ari", "mbo_f", "mbo_v", "fg_ari_v")
-LENGTH_METHODS = ("C1", "C3", "L1", "L2", "L4")  # plotted when available
+LENGTH_METHODS = ("C1", "C1R", "C3", "L1", "L2", "L3", "L4")  # plotted when available
 
 
 def load_scores(score_dir: Path) -> tuple[dict[str, dict[str, np.ndarray]], dict[str, list[dict[str, Any]]]]:
@@ -58,6 +58,9 @@ def results_table(scores: dict[str, dict[str, np.ndarray]], metas: dict[str, lis
         for metric in TABLE_METRICS:
             row[metric] = bootstrap_ci(scores[method][f"{metric}_L{length}"], n_boot=n_boot).fmt()
         runs = metas[method]
+        seed_means = sorted(100 * r["means"][f"mbo_v_L{length}"] for r in runs)
+        row["mbo_v_per_seed"] = " / ".join(f"{v:.1f}" for v in seed_means) if len(runs) > 1 else ""
+        row["mbo_v_seed_sd"] = round(float(np.std(seed_means, ddof=1)), 2) if len(runs) > 1 else np.nan
         row["params"] = int(runs[0].get("params", 0))
         row["minutes_per_run"] = round(float(np.mean([r.get("train_minutes", 0) + r["eval_minutes"] for r in runs])), 1)
         row["peak_mem_gb"] = round(float(np.max([r.get("peak_memory_gb", r.get("peak_rss_gb", np.nan)) for r in runs])), 2)
@@ -119,9 +122,9 @@ def overlays(score_dir: Path, split: str, out: Path, methods: tuple[str, ...] = 
                 ax.set_xticks([])
                 ax.set_yticks([])
                 if fi == 0:
-                    ax.set_ylabel(f"v{v} {row}", fontsize=7)
+                    ax.set_ylabel(row, fontsize=11)
                 if vi == 0 and ri == 0:
-                    ax.set_title(f"t={f}", fontsize=8)
+                    ax.set_title(f"frame {f}", fontsize=11)
     fig.tight_layout()
     fig.savefig(out, dpi=120)
     plt.close(fig)
@@ -145,7 +148,7 @@ def main() -> None:
     table.to_csv(out_dir / "table.csv", index=False)
     rungs.to_csv(out_dir / "rungs.csv", index=False)
     length_plot(scores, lengths, out_dir / "mbo_v_vs_length.png", args.bootstrap)
-    overlays(score_dir, args.split, out_dir / "overlays.png")
+    overlays(score_dir, args.split, out_dir / "overlays.png", videos=(1,))
     n_videos = len(next(iter(scores.values()))[f"mbo_v_L{max(lengths)}"])
     md = [
         f"# Results ({args.split}, {n_videos} videos, {max(lengths)} frames)\n",
