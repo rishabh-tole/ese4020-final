@@ -1,0 +1,21 @@
+{
+  "method": "L3",
+  "seed": 0,
+  "split": "val",
+  "num_videos": 242,
+  "segment_minutes_24f": 0.1362031857172648,
+  "eval_minutes": 0.15099456707636516,
+  "peak_rss_gb": 1.206386688,
+  "variant": "L3",
+  "params": 103213,
+  "train_minutes": 7.733618446191152,
+  "peak_memory_gb": 2.925723648,
+  "device": "mps",
+  "train_videos": 971,
+  "means": {
+    "fg_ari_L24": 0.3991114686932755,
+    "fg_ari_v_L24": 0.3483167708246886,
+    "mbo_f_L24": 0.3169463584423289,
+    "mbo_v_L24": 0.2675790322646636
+  }
+}

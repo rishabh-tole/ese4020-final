@@ -83,7 +83,7 @@ interval over videos, 1,000 resamples]; every rung is run with 3 seeds and per-v
 (C2 is deterministic given the features). All rungs use $K{{=}}11$ segments. $^\dagger$Reference row that uses ground
 truth to link frames. Cost: parameters / minutes per run (train + evaluation).}}
 \label{{tab:results-{split}}}
-\centering\small\setlength{{\tabcolsep}}{{4pt}}
+\centering\footnotesize\setlength{{\tabcolsep}}{{3.3pt}}
 \begin{{tabular}}{{@{{}}lccccc@{{}}}}
 \toprule
 Method & FG-ARI & mBO-F & \textbf{{mBO-V}} & FG-ARI-V & Cost \\
@@ -96,13 +96,13 @@ Method & FG-ARI & mBO-F & \textbf{{mBO-V}} & FG-ARI-V & Cost \\
 the C1 baseline; bottom blocks: each rung against the one it builds on, and the learned temporal rungs against C3.
 $^*$: 95\% interval excludes zero.}}
 \label{{tab:diffs-{split}}}
-\begin{{tabular}}{{@{{}}lcccc@{{}}}}
+\resizebox{{\linewidth}}{{!}}{{\begin{{tabular}}{{@{{}}lcccc@{{}}}}
 \toprule
 Difference & FG-ARI & mBO-F & \textbf{{mBO-V}} & FG-ARI-V \\
 \midrule
 {chr(10).join(diffs)}
 \bottomrule
-\end{{tabular}}
+\end{{tabular}}}}
 \end{{table}}
 """
 
@@ -121,6 +121,20 @@ def cv_macros() -> list[str]:
     return lines
 
 
+def devcheck_macros() -> list[str]:
+    """L4 trained on MPS vs on CPU (same seed), and L3, on the validation videos: rules out a device effect."""
+    d = RESULTS_DIR / "scores" / "val"
+    names = {"mps": "L4-mpscheck_seed0", "cpu": "L4-cpu_seed0", "l3": "L3-mps_seed0"}
+    if not all((d / f"{n}.npz").exists() for n in names.values()):
+        return []
+    v = {k: np.load(d / f"{n}.npz")["mbo_v_L24"] for k, n in names.items()}
+    lines = [define(f"dev@{k}", tex(bootstrap_ci(x).fmt())) for k, x in v.items()]
+    lines.append(define("dev@n", str(len(v["mps"]))))
+    lines.append(define("dev@mps@cpu", tex(paired_diff_ci(v["cpu"], v["mps"]).fmt())))
+    lines.append(define("dev@l3@mps", tex(paired_diff_ci(v["l3"], v["mps"]).fmt())))
+    return lines
+
+
 def main() -> None:
     all_lines: list[str] = []
     for split in ("heldout", "test"):
@@ -133,6 +147,7 @@ def main() -> None:
         all_lines += split_macros(split, scores, metas)
         (OUT / f"table_{split}.tex").write_text(split_table(split, scores, metas))
     all_lines += cv_macros()
+    all_lines += devcheck_macros()
     chosen = RESULTS_DIR / "tuning" / "chosen.json"
     if chosen.exists():
         for k, v in json.loads(chosen.read_text()).items():

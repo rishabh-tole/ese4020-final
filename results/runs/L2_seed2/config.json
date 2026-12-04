@@ -14,8 +14,8 @@
   "settings": {
     "clustering": {
       "num_clusters": 11,
-      "pca_components": 6,
-      "pos_weight": 1.0,
+      "pca_components": 3,
+      "pos_weight": 0.5,
       "pca_fit_frames": 2000,
       "kmeans_iters": 50,
       "linkage": "ward"
@@ -38,7 +38,7 @@
       "steps": 2000,
       "grad_clip": 1.0,
       "log_every": 50,
-      "val_every": 1000,
+      "val_every": 500,
       "val_videos": 32
     },
     "eval": {

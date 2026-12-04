@@ -1,0 +1,42 @@
+2026-12-03 22:30:33,304 INFO L4 seed 2: 103213 params, 971 train videos, device cpu
+2026-12-03 22:31:24,480 INFO step 50 {'minutes': 0.8529, 'recon': 0.1633, 'slot_sim': 0.2394, 'recon_masked': 0.1979, 'loss': 0.1873}
+2026-12-03 22:32:33,198 INFO step 100 {'minutes': 1.9982, 'recon': 0.0764, 'slot_sim': 0.2257, 'recon_masked': 0.1515, 'loss': 0.0989}
+2026-12-03 22:33:19,084 INFO step 150 {'minutes': 2.763, 'recon': 0.0284, 'slot_sim': 0.1889, 'recon_masked': 0.0734, 'loss': 0.0473}
+2026-12-03 22:33:54,873 INFO step 200 {'minutes': 3.3595, 'recon': 0.0068, 'slot_sim': 0.1835, 'recon_masked': 0.0141, 'loss': 0.0251}
+2026-12-03 22:34:27,976 INFO step 250 {'minutes': 3.9112, 'recon': 0.0036, 'slot_sim': 0.1197, 'recon_masked': 0.005, 'loss': 0.0155}
+2026-12-03 22:34:58,595 INFO step 300 {'minutes': 4.4215, 'recon': 0.0037, 'slot_sim': 0.1021, 'recon_masked': 0.0042, 'loss': 0.0139}
+2026-12-03 22:35:56,730 INFO step 350 {'minutes': 5.3904, 'recon': 0.0028, 'slot_sim': 0.0843, 'recon_masked': 0.0039, 'loss': 0.0113}
+2026-12-03 22:36:54,217 INFO step 400 {'minutes': 6.3485, 'recon': 0.0039, 'slot_sim': 0.0684, 'recon_masked': 0.0051, 'loss': 0.0108}
+2026-12-03 22:37:45,344 INFO step 450 {'minutes': 7.2007, 'recon': 0.0024, 'slot_sim': 0.0643, 'recon_masked': 0.0034, 'loss': 0.0089}
+2026-12-03 22:38:33,790 INFO step 500 {'minutes': 7.9671, 'recon': 0.0025, 'slot_sim': 0.0576, 'recon_masked': 0.0028, 'loss': 0.0082, 'val_fg_ari': 0.2674, 'val_fg_ari_v': 0.2234, 'val_mbo_f': 0.1528, 'val_mbo_v': 0.1313}
+2026-12-03 22:39:10,832 INFO step 550 {'minutes': 8.6254, 'recon': 0.0033, 'slot_sim': 0.0527, 'recon_masked': 0.0036, 'loss': 0.0086}
+2026-12-03 22:40:04,541 INFO step 600 {'minutes': 9.5206, 'recon': 0.0027, 'slot_sim': 0.0499, 'recon_masked': 0.003, 'loss': 0.0077}
+2026-12-03 22:40:51,686 INFO step 650 {'minutes': 10.3063, 'recon': 0.0029, 'slot_sim': 0.0529, 'recon_masked': 0.0032, 'loss': 0.0082}
+2026-12-03 22:41:44,541 INFO step 700 {'minutes': 11.1873, 'recon': 0.0029, 'slot_sim': 0.0437, 'recon_masked': 0.0033, 'loss': 0.0073}
+2026-12-03 22:42:31,980 INFO step 750 {'minutes': 11.9779, 'recon': 0.0023, 'slot_sim': 0.041, 'recon_masked': 0.0025, 'loss': 0.0064}
+2026-12-03 22:43:28,485 INFO step 800 {'minutes': 12.9197, 'recon': 0.0021, 'slot_sim': 0.0412, 'recon_masked': 0.0024, 'loss': 0.0062}
+2026-12-03 22:44:14,263 INFO step 850 {'minutes': 13.6826, 'recon': 0.0026, 'slot_sim': 0.0392, 'recon_masked': 0.0028, 'loss': 0.0065}
+2026-12-03 22:44:56,539 INFO step 900 {'minutes': 14.3872, 'recon': 0.0021, 'slot_sim': 0.0304, 'recon_masked': 0.0023, 'loss': 0.0051}
+2026-12-03 22:45:51,001 INFO step 950 {'minutes': 15.2949, 'recon': 0.0031, 'slot_sim': 0.0339, 'recon_masked': 0.0034, 'loss': 0.0065}
+2026-12-03 22:46:42,425 INFO step 1000 {'minutes': 15.9896, 'recon': 0.0021, 'slot_sim': 0.0337, 'recon_masked': 0.0023, 'loss': 0.0055, 'val_fg_ari': 0.2626, 'val_fg_ari_v': 0.2233, 'val_mbo_f': 0.147, 'val_mbo_v': 0.1276}
+2026-12-03 22:47:12,952 INFO step 1050 {'minutes': 16.6608, 'recon': 0.002, 'slot_sim': 0.0304, 'recon_masked': 0.0023, 'loss': 0.005}
+2026-12-03 22:48:00,555 INFO step 1100 {'minutes': 17.4542, 'recon': 0.0022, 'slot_sim': 0.0322, 'recon_masked': 0.0022, 'loss': 0.0054}
+2026-12-03 22:48:48,175 INFO step 1150 {'minutes': 18.2478, 'recon': 0.0021, 'slot_sim': 0.0317, 'recon_masked': 0.0021, 'loss': 0.0052}
+2026-12-03 22:49:54,039 INFO step 1200 {'minutes': 19.3456, 'recon': 0.0018, 'slot_sim': 0.0273, 'recon_masked': 0.0017, 'loss': 0.0045}
+2026-12-03 22:50:37,633 INFO step 1250 {'minutes': 20.0721, 'recon': 0.0022, 'slot_sim': 0.0266, 'recon_masked': 0.0022, 'loss': 0.0048}
+2026-12-03 22:51:04,549 INFO step 1300 {'minutes': 20.5207, 'recon': 0.0024, 'slot_sim': 0.0249, 'recon_masked': 0.0026, 'loss': 0.0049}
+2026-12-03 22:51:32,243 INFO step 1350 {'minutes': 20.9823, 'recon': 0.0028, 'slot_sim': 0.0233, 'recon_masked': 0.003, 'loss': 0.0052}
+2026-12-03 22:52:03,073 INFO step 1400 {'minutes': 21.4961, 'recon': 0.0022, 'slot_sim': 0.0246, 'recon_masked': 0.0023, 'loss': 0.0047}
+2026-12-03 22:52:46,925 INFO step 1450 {'minutes': 22.227, 'recon': 0.0022, 'slot_sim': 0.0282, 'recon_masked': 0.0025, 'loss': 0.0051}
+2026-12-03 22:53:34,227 INFO step 1500 {'minutes': 22.9269, 'recon': 0.0014, 'slot_sim': 0.0214, 'recon_masked': 0.0014, 'loss': 0.0035, 'val_fg_ari': 0.2712, 'val_fg_ari_v': 0.2226, 'val_mbo_f': 0.1498, 'val_mbo_v': 0.1292}
+2026-12-03 22:54:01,207 INFO step 1550 {'minutes': 23.465, 'recon': 0.0017, 'slot_sim': 0.0249, 'recon_masked': 0.0018, 'loss': 0.0042}
+2026-12-03 22:54:29,206 INFO step 1600 {'minutes': 23.9317, 'recon': 0.0017, 'slot_sim': 0.0233, 'recon_masked': 0.0017, 'loss': 0.0041}
+2026-12-03 22:54:48,467 INFO step 1650 {'minutes': 24.2527, 'recon': 0.0023, 'slot_sim': 0.0212, 'recon_masked': 0.0027, 'loss': 0.0044}
+2026-12-03 22:55:03,313 INFO step 1700 {'minutes': 24.5001, 'recon': 0.0016, 'slot_sim': 0.0177, 'recon_masked': 0.0018, 'loss': 0.0034}
+2026-12-03 22:55:35,813 INFO step 1750 {'minutes': 25.0418, 'recon': 0.0015, 'slot_sim': 0.0226, 'recon_masked': 0.0014, 'loss': 0.0037}
+2026-12-03 22:55:54,071 INFO step 1800 {'minutes': 25.3461, 'recon': 0.0017, 'slot_sim': 0.017, 'recon_masked': 0.0017, 'loss': 0.0034}
+2026-12-03 22:56:18,987 INFO step 1850 {'minutes': 25.7614, 'recon': 0.0024, 'slot_sim': 0.0167, 'recon_masked': 0.0025, 'loss': 0.0041}
+2026-12-03 22:56:54,021 INFO step 1900 {'minutes': 26.3453, 'recon': 0.0012, 'slot_sim': 0.018, 'recon_masked': 0.0011, 'loss': 0.003}
+2026-12-03 22:57:15,142 INFO step 1950 {'minutes': 26.6973, 'recon': 0.0019, 'slot_sim': 0.0167, 'recon_masked': 0.0018, 'loss': 0.0036}
+2026-12-03 22:57:58,525 INFO step 2000 {'minutes': 27.3703, 'recon': 0.0018, 'slot_sim': 0.0154, 'recon_masked': 0.0019, 'loss': 0.0033, 'val_fg_ari': 0.2598, 'val_fg_ari_v': 0.2181, 'val_mbo_f': 0.1501, 'val_mbo_v': 0.1293}
+2026-12-03 22:57:58,597 INFO done in 27.4 min -> /Users/rishabhtole/projects/penn-classes/ese4020-final/results/runs/L4_seed2

@@ -38,7 +38,7 @@
       "steps": 2000,
       "grad_clip": 1.0,
       "log_every": 50,
-      "val_every": 1000,
+      "val_every": 500,
       "val_videos": 32
     },
     "eval": {

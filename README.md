@@ -14,7 +14,7 @@ per rung. Everything runs on a MacBook (Apple silicon, PyTorch MPS).
 ## Contents
 
 1. [Status](#status)
-2. [Baseline results](#baseline-results)
+2. [Results](#results)
 3. [Quick start](#quick-start)
 4. [The ladder](#the-ladder)
 5. [Method](#method)
@@ -31,46 +31,47 @@ per rung. Everything runs on a MacBook (Apple silicon, PyTorch MPS).
 
 ## Status
 
-| Piece | State |
-|---|---|
-| Data pipeline (download, 64×64 conversion, splits) | ✅ done |
-| Patch features, PCA, metrics (FG-ARI, mBO-F, mBO-V), bootstrap | ✅ done, tested ("perfect masks score 100") |
-| C1 K-means, C2 Ward, C3 temporal K-means | ✅ implemented; **C1 scored on test** |
-| L1–L4 learned rungs, training loop, tuning CLI, report | ✅ implemented; **L1 trained + scored (1 seed)** |
-| Validation-set tuning, C2/C3/L2–L4 test runs, 3 seeds | ⏳ next — `scripts/run_all.sh full` (~1.5 h) |
-| Optional: transformer instead of BiGRU | ⏳ not started |
+**Final.** All eight rungs (C1, C1R, C2, C3, L1–L4), 3 seeds each, scored once on a fresh held-out
+test set of 606 videos (official train shards 480–511) under the frozen protocol in
+[`PROTOCOL.md`](PROTOCOL.md). Paper: [`paper/paper.pdf`](paper/paper.pdf).
 
 ---
 
-## Baseline results
+## Results
 
-The first two rungs on the **250 test videos**, all 24 frames. Hyperparameters are still the defaults (not yet
-tuned on the validation split); learned rung is 1 seed. Scores ×100, mean [95% bootstrap CI, 1,000 resamples].
+Held-out test, 606 videos, 24 frames, K = 11 for every rung. Scores ×100, mean [95% bootstrap CI,
+1,000 resamples], per-video scores averaged over 3 seeds. Full tables:
+[`results/report/heldout/report.md`](results/report/heldout/report.md); dev set (official validation,
+seen in the first draft): [`results/report/test/report.md`](results/report/test/report.md).
 
-| Rung | FG-ARI | mBO-F | mBO-V | FG-ARI-V | Params | Minutes / run | Peak mem (GB) |
-|---|---|---|---|---|---|---|---|
-| **C1** K-means (baseline) | **43.3** [41.8, 44.9] | **34.3** [33.3, 35.3] | 2.8 [2.7, 2.9] | 2.7 [2.6, 2.8] | 0 | 0.2 | 3.3 (CPU RSS) |
-| **L1** Slot autoencoder | 41.7 [40.0, 43.3] | 31.9 [30.9, 32.9] | 2.7 [2.6, 2.8] | 2.6 [2.4, 2.7] | 88 k | 5.9 | 2.3 (MPS) |
+| Rung | FG-ARI | mBO-F | **mBO-V** |
+|---|---|---|---|
+| C1 K-means (baseline) | 43.4 [42.6, 44.2] | 38.8 [38.2, 39.4] | 3.0 [2.9, 3.0] |
+| C1R oracle-linked C1 (reference) | 43.4 [42.6, 44.2] | 38.8 [38.2, 39.4] | 29.9 [29.1, 30.6] |
+| C2 Ward | 44.3 [43.3, 45.0] | 40.2 [39.5, 40.9] | 3.0 [2.9, 3.1] |
+| **C3 temporal K-means** | 44.0 [43.0, 44.9] | 40.0 [39.2, 40.7] | **34.2 [33.5, 35.0]** |
+| L1 slot autoencoder | 43.6 [42.5, 44.5] | 32.3 [31.7, 32.9] | 2.6 [2.6, 2.7] |
+| L2 + recurrence | 43.2 [41.9, 44.2] | 31.4 [30.7, 32.1] | 26.4 [25.7, 27.1] |
+| L3 + masked BiGRU | 38.0 [37.0, 38.9] | 29.9 [29.1, 30.5] | 25.1 [24.4, 25.7] |
+| L4 + slot penalty (course Slot-BERT) | 27.1 [25.9, 28.2] | 16.5 [16.1, 17.0] | 14.2 [13.8, 14.6] |
 
-Paired difference **C1 → L1**: FG-ARI −1.6 [−2.1, −1.1], mBO-F −2.4 [−2.7, −2.2], mBO-V −0.1 [−0.2, −0.0] — all
-intervals exclude zero.
+Paired mBO-V differences: C3 − C1 +31.3 [30.5, 32.0]; L1 − C1 −0.3 [−0.4, −0.3]; L2 − L1
++23.8 [23.1, 24.5]; L3 − L2 −1.4 [−1.7, −1.1]; L4 − L3 −10.9 [−11.4, −10.3]; L4 − C1 +11.2
+[10.9, 11.6]; L4 − C3 −20.0 [−20.7, −19.4]. **Only carrying information across frames helps; the
+learned bottleneck, masked BiGRU and slot penalty do not, and temporal K-means beats every learned rung.**
 
-**Reading it.**
-- **Learning alone does not beat K-means here.** The per-frame slot autoencoder lands slightly *below* K-means on
-  every metric. On MOVi-A's plain colours, a learned per-patch embedding has little to add over standardized pixels +
-  PCA — exactly the "K-means may be strong" null result the proposal anticipated. L1's val curve
-  (FG-ARI 40.0 → 43.8 over 2,000 steps) was still creeping up, so longer training may close the gap.
-- **mBO-V is near zero for both, as it should be.** Each frame is clustered independently, so segment ids are
-  arbitrary from frame to frame and no segment follows an object through the video. This is the floor that C3 and
-  L2–L4 must raise; in short preliminary runs, linking frames lifted val mBO-V to ~15 (L4, 500 steps) and ~30 (C3).
-- **The floor eats the slots.** With K = 11 and only 3–10 objects, the spare clusters tile the gray background
-  (see overlays) and bleed into objects. Tuning K on the val split is the obvious next step.
+### Reproduce the final run
 
-![C1 and L1 overlays](results/report/test/overlays.png)
+```bash
+uv run python -m slotcourse.data.prepare heldout                      # fresh test set, ~10 min
+uv run python -m slotcourse.tune clustering-cv --k 11 --folds 5 --videos 1000
+scripts/train_learned.sh                                              # L1-L4 x 3 seeds
+scripts/final.sh clustering && scripts/final.sh learned && scripts/final.sh report
+cd paper && tectonic paper.tex
+```
 
-Full output: [`results/report/test/report.md`](results/report/test/report.md) ·
-[`table.csv`](results/report/test/table.csv) · [`rungs.csv`](results/report/test/rungs.csv) ·
-L1 training log [`results/runs/L1_seed0/log.csv`](results/runs/L1_seed0/log.csv).
+`evaluate --split heldout` requires `--final`, refuses to score any (rung, seed) twice and logs every
+access to [`results/heldout_access.log`](results/heldout_access.log).
 
 ---
 

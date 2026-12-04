@@ -1,0 +1,42 @@
+2026-12-03 22:29:55,371 INFO L2 seed 0: 88365 params, 971 train videos, device mps
+2026-12-03 22:30:07,981 INFO step 50 {'minutes': 0.2102, 'recon': 0.0982, 'loss': 0.0982}
+2026-12-03 22:30:18,417 INFO step 100 {'minutes': 0.3841, 'recon': 0.0283, 'loss': 0.0283}
+2026-12-03 22:30:28,675 INFO step 150 {'minutes': 0.5551, 'recon': 0.0054, 'loss': 0.0054}
+2026-12-03 22:30:40,265 INFO step 200 {'minutes': 0.7482, 'recon': 0.0023, 'loss': 0.0023}
+2026-12-03 22:30:51,774 INFO step 250 {'minutes': 0.94, 'recon': 0.0023, 'loss': 0.0023}
+2026-12-03 22:31:03,707 INFO step 300 {'minutes': 1.1389, 'recon': 0.0014, 'loss': 0.0014}
+2026-12-03 22:31:17,518 INFO step 350 {'minutes': 1.3691, 'recon': 0.0011, 'loss': 0.0011}
+2026-12-03 22:31:31,283 INFO step 400 {'minutes': 1.5985, 'recon': 0.0013, 'loss': 0.0013}
+2026-12-03 22:31:44,798 INFO step 450 {'minutes': 1.8238, 'recon': 0.0016, 'loss': 0.0016}
+2026-12-03 22:32:03,751 INFO step 500 {'minutes': 2.1033, 'recon': 0.0013, 'loss': 0.0013, 'val_fg_ari': 0.3122, 'val_fg_ari_v': 0.253, 'val_mbo_f': 0.2107, 'val_mbo_v': 0.177}
+2026-12-03 22:32:18,356 INFO step 550 {'minutes': 2.3831, 'recon': 0.0007, 'loss': 0.0007}
+2026-12-03 22:32:32,419 INFO step 600 {'minutes': 2.6175, 'recon': 0.0009, 'loss': 0.0009}
+2026-12-03 22:32:44,833 INFO step 650 {'minutes': 2.8244, 'recon': 0.0008, 'loss': 0.0008}
+2026-12-03 22:32:57,013 INFO step 700 {'minutes': 3.0274, 'recon': 0.0008, 'loss': 0.0008}
+2026-12-03 22:33:07,826 INFO step 750 {'minutes': 3.2076, 'recon': 0.0008, 'loss': 0.0008}
+2026-12-03 22:33:18,681 INFO step 800 {'minutes': 3.3885, 'recon': 0.0008, 'loss': 0.0008}
+2026-12-03 22:33:31,721 INFO step 850 {'minutes': 3.6058, 'recon': 0.0006, 'loss': 0.0006}
+2026-12-03 22:33:46,369 INFO step 900 {'minutes': 3.85, 'recon': 0.0008, 'loss': 0.0008}
+2026-12-03 22:34:00,222 INFO step 950 {'minutes': 4.0809, 'recon': 0.0005, 'loss': 0.0005}
+2026-12-03 22:34:16,662 INFO step 1000 {'minutes': 4.3176, 'recon': 0.0005, 'loss': 0.0005, 'val_fg_ari': 0.4236, 'val_fg_ari_v': 0.3778, 'val_mbo_f': 0.2909, 'val_mbo_v': 0.2411}
+2026-12-03 22:34:31,191 INFO step 1050 {'minutes': 4.597, 'recon': 0.0007, 'loss': 0.0007}
+2026-12-03 22:34:44,130 INFO step 1100 {'minutes': 4.8126, 'recon': 0.0009, 'loss': 0.0009}
+2026-12-03 22:34:57,178 INFO step 1150 {'minutes': 5.0301, 'recon': 0.0006, 'loss': 0.0006}
+2026-12-03 22:35:09,977 INFO step 1200 {'minutes': 5.2434, 'recon': 0.0007, 'loss': 0.0007}
+2026-12-03 22:35:23,002 INFO step 1250 {'minutes': 5.4605, 'recon': 0.0007, 'loss': 0.0007}
+2026-12-03 22:35:35,428 INFO step 1300 {'minutes': 5.6676, 'recon': 0.0007, 'loss': 0.0007}
+2026-12-03 22:35:48,065 INFO step 1350 {'minutes': 5.8782, 'recon': 0.0007, 'loss': 0.0007}
+2026-12-03 22:36:00,212 INFO step 1400 {'minutes': 6.0807, 'recon': 0.0008, 'loss': 0.0008}
+2026-12-03 22:36:12,365 INFO step 1450 {'minutes': 6.2832, 'recon': 0.0008, 'loss': 0.0008}
+2026-12-03 22:36:26,840 INFO step 1500 {'minutes': 6.4882, 'recon': 0.0005, 'loss': 0.0005, 'val_fg_ari': 0.446, 'val_fg_ari_v': 0.3959, 'val_mbo_f': 0.3138, 'val_mbo_v': 0.2624}
+2026-12-03 22:36:40,648 INFO step 1550 {'minutes': 6.7546, 'recon': 0.0009, 'loss': 0.0009}
+2026-12-03 22:36:52,342 INFO step 1600 {'minutes': 6.9495, 'recon': 0.0007, 'loss': 0.0007}
+2026-12-03 22:37:03,540 INFO step 1650 {'minutes': 7.1361, 'recon': 0.0007, 'loss': 0.0007}
+2026-12-03 22:37:15,333 INFO step 1700 {'minutes': 7.3327, 'recon': 0.0007, 'loss': 0.0007}
+2026-12-03 22:37:27,155 INFO step 1750 {'minutes': 7.5297, 'recon': 0.0007, 'loss': 0.0007}
+2026-12-03 22:37:38,913 INFO step 1800 {'minutes': 7.7257, 'recon': 0.0007, 'loss': 0.0007}
+2026-12-03 22:37:50,746 INFO step 1850 {'minutes': 7.9229, 'recon': 0.0007, 'loss': 0.0007}
+2026-12-03 22:38:03,125 INFO step 1900 {'minutes': 8.1292, 'recon': 0.0007, 'loss': 0.0007}
+2026-12-03 22:38:15,353 INFO step 1950 {'minutes': 8.333, 'recon': 0.0007, 'loss': 0.0007}
+2026-12-03 22:38:28,334 INFO step 2000 {'minutes': 8.5238, 'recon': 0.0007, 'loss': 0.0007, 'val_fg_ari': 0.4335, 'val_fg_ari_v': 0.3708, 'val_mbo_f': 0.3041, 'val_mbo_v': 0.251}
+2026-12-03 22:38:28,374 INFO done in 8.5 min -> /Users/rishabhtole/projects/penn-classes/ese4020-final/results/runs/L2_seed0

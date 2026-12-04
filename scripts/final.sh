@@ -5,11 +5,13 @@
 # and on the dev set (the official validation videos seen in the first draft) for comparison.
 #
 #   scripts/final.sh clustering   # C1, C1R, C2, C3 (CPU)
-#   scripts/final.sh learned      # L1-L4 (needs all 12 trained models)
+#   scripts/final.sh learned [L1 L2 ...]   # learned rungs (default all four; needs their 3 models)
 #   scripts/final.sh report       # tables, figures, LaTeX numbers
 set -euo pipefail
 cd "$(dirname "$0")/.."
 STAGE="${1:?usage: $0 clustering|learned|report}"
+shift
+VARIANTS="${*:-L1 L2 L3 L4}"
 
 if [[ -n "$(git status --porcelain -- configs src PROTOCOL.md)" ]]; then
   echo "commit configs/, src/ and PROTOCOL.md before the final run" >&2
@@ -31,12 +33,10 @@ case "$STAGE" in
       ev cpu "$split" C2 0
     done ;;
   learned)
-    for v in L1 L2 L3 L4; do for s in 0 1 2; do
+    for v in $VARIANTS; do for s in 0 1 2; do
       [[ -f "results/runs/${v}_seed${s}/model.pt" ]] || { echo "missing model ${v}_seed${s}" >&2; exit 1; }
     done; done
-    ( for v in L1 L2 L3 L4; do for s in 0 1 2; do ev mps heldout "$v" "$s"; done; done ) &
-    ( export OMP_NUM_THREADS=3; for v in L1 L2 L3 L4; do for s in 0 1 2; do ev cpu test "$v" "$s"; done; done ) &
-    wait ;;
+    for v in $VARIANTS; do for s in 0 1 2; do ev mps heldout "$v" "$s"; ev mps test "$v" "$s"; done; done ;;
   report)
     uv run python -m slotcourse.report --split heldout
     uv run python -m slotcourse.report --split test

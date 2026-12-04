@@ -1,0 +1,9 @@
+{
+  "variant": "L3",
+  "seed": 1,
+  "params": 103213,
+  "train_minutes": 7.183035429318746,
+  "peak_memory_gb": 2.925723648,
+  "device": "mps",
+  "train_videos": 971
+}

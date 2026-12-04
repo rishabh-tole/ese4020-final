@@ -1,0 +1,34 @@
+{
+  "method": "C1",
+  "seed": 2,
+  "split": "test",
+  "num_videos": 250,
+  "segment_minutes_24f": 0.6557159980138143,
+  "eval_minutes": 0.7111226836840312,
+  "peak_rss_gb": 3.16276736,
+  "params": 0,
+  "train_minutes": 0.0,
+  "pca_explained": 0.8988629579544067,
+  "clustering": {
+    "num_clusters": 11,
+    "pca_components": 3,
+    "pos_weight": 0.5,
+    "pca_fit_frames": 2000,
+    "kmeans_iters": 50,
+    "linkage": "ward"
+  },
+  "means": {
+    "fg_ari_L6": 0.39663702310449767,
+    "fg_ari_v_L6": 0.08093009347968211,
+    "mbo_f_L6": 0.36573694434938064,
+    "mbo_v_L6": 0.06470520426734262,
+    "fg_ari_L12": 0.40513608745283775,
+    "fg_ari_v_L12": 0.044149652577440704,
+    "mbo_f_L12": 0.3649125251786567,
+    "mbo_v_L12": 0.041559731394535886,
+    "fg_ari_L24": 0.4119984734595905,
+    "fg_ari_v_L24": 0.026708190394968283,
+    "mbo_f_L24": 0.3729007957807552,
+    "mbo_v_L24": 0.030274577511347163
+  }
+}

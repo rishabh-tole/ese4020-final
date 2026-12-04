@@ -1,0 +1,21 @@
+{
+  "method": "L4",
+  "seed": 0,
+  "split": "val",
+  "num_videos": 242,
+  "segment_minutes_24f": 0.1367420474688212,
+  "eval_minutes": 0.15128047863642374,
+  "peak_rss_gb": 1.205583872,
+  "variant": "L4",
+  "params": 103213,
+  "train_minutes": 8.147578446070353,
+  "peak_memory_gb": 2.925723648,
+  "device": "mps",
+  "train_videos": 971,
+  "means": {
+    "fg_ari_L24": 0.2792139078591827,
+    "fg_ari_v_L24": 0.22270753434459156,
+    "mbo_f_L24": 0.1739289792573228,
+    "mbo_v_L24": 0.14861216519122164
+  }
+}

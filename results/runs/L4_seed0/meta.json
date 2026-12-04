@@ -1,0 +1,9 @@
+{
+  "variant": "L4",
+  "seed": 0,
+  "params": 103213,
+  "train_minutes": 22.248791615168255,
+  "peak_memory_gb": 0.0,
+  "device": "cpu",
+  "train_videos": 971
+}
