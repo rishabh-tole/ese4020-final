@@ -84,13 +84,22 @@ def process_shard(split: str, index: int, out_dir: Path) -> Path:
     return out
 
 
-def download(split: str, max_shards: int | None, workers: int, data_dir: Path) -> None:
-    out_dir = data_dir / "shards"
+# Fresh held-out test set: official train shards that no experiment has ever downloaded
+# (training uses shards 0-63). Kept in their own folder so `consolidate` never mixes them into train.
+HELDOUT_SHARDS = range(480, 512)
+HELDOUT_DIR = "heldout_shards"
+
+
+def download(split: str, max_shards: int | None, workers: int, data_dir: Path,
+             indices: range | None = None, subdir: str = "shards") -> None:
+    out_dir = data_dir / subdir
     out_dir.mkdir(parents=True, exist_ok=True)
-    n = min(NUM_SHARDS[split], max_shards or NUM_SHARDS[split])
+    if indices is None:
+        indices = range(min(NUM_SHARDS[split], max_shards or NUM_SHARDS[split]))
+    n = len(indices)
     failures: list[tuple[int, str]] = []
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        futures = {pool.submit(process_shard, split, i, out_dir): i for i in range(n)}
+        futures = {pool.submit(process_shard, split, i, out_dir): i for i in indices}
         for fut in tqdm(as_completed(futures), total=n, desc=f"{split} shards"):
             try:
                 fut.result()
@@ -99,6 +108,38 @@ def download(split: str, max_shards: int | None, workers: int, data_dir: Path) -
                 log.error("Shard %s/%d failed: %r", split, futures[fut], exc)
     if failures:
         raise RuntimeError(f"{len(failures)} shard(s) failed; rerun to resume: {failures[:3]}")
+
+
+def _write_arrays(files: list[Path], data_dir: Path, stem: str) -> int:
+    counts = []
+    for f in files:
+        with np.load(f) as z:
+            counts.append(len(z["name"]))
+    total = sum(counts)
+    shape = (total, NUM_FRAMES, FRAME_SIZE, FRAME_SIZE)
+    vid = open_memmap(data_dir / f"{stem}_video.npy", "w+", np.uint8, shape + (3,))
+    seg = open_memmap(data_dir / f"{stem}_seg.npy", "w+", np.uint8, shape)
+    names: list[str] = []
+    start = 0
+    for f, c in zip(files, counts):
+        with np.load(f) as z:
+            vid[start : start + c] = z["video"]
+            seg[start : start + c] = z["seg"]
+            names.extend(z["name"].tolist())
+        start += c
+    vid.flush()
+    seg.flush()
+    (data_dir / f"{stem}_names.json").write_text(json.dumps(names))
+    return total
+
+
+def consolidate_heldout(data_dir: Path) -> None:
+    """heldout_shards/train-004xx.npz -> heldout_video.npy / heldout_seg.npy (fresh test set)."""
+    files = sorted((data_dir / HELDOUT_DIR).glob("train-*[0-9].npz"))
+    if len(files) != len(HELDOUT_SHARDS):
+        raise RuntimeError(f"expected {len(HELDOUT_SHARDS)} held-out shards, found {len(files)}; rerun download")
+    total = _write_arrays(files, data_dir, "heldout")
+    log.info("heldout: %d videos from %d shards", total, len(files))
 
 
 def consolidate(data_dir: Path) -> None:
@@ -140,10 +181,15 @@ def main() -> None:
     d.add_argument("--max-shards", type=int, default=None, help="limit shards (train has 512, ~19 videos each)")
     d.add_argument("--workers", type=int, default=4)
     sub.add_parser("consolidate")
+    h = sub.add_parser("heldout", help="download + consolidate the fresh held-out test shards (480-511)")
+    h.add_argument("--workers", type=int, default=6)
     p.add_argument("--data-dir", type=Path, default=DATA_DIR)
     args = p.parse_args()
     if args.cmd == "download":
         download(args.split, args.max_shards, args.workers, args.data_dir)
+    elif args.cmd == "heldout":
+        download("train", None, args.workers, args.data_dir, indices=HELDOUT_SHARDS, subdir=HELDOUT_DIR)
+        consolidate_heldout(args.data_dir)
     else:
         consolidate(args.data_dir)
 

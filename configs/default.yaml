@@ -1,10 +1,11 @@
-# Defaults for every rung. Values marked "tuned" are chosen on the 500-video validation
-# split by `python -m slotcourse.tune` and should be copied back here before the test run.
+# Frozen settings for the final run (see PROTOCOL.md). Every rung uses K = 11 segments, fixed a priori
+# (at most 10 objects + background). Values marked "CV" were chosen by 5-fold cross-validation inside
+# the 971 training videos (`python -m slotcourse.tune clustering-cv`, selected by C3's mean mBO-V).
 
 clustering:            # C1-C3 share features so the comparison isolates the clustering step
-  num_clusters: 11     # tuned; MOVi-A has <=10 objects + background
-  pca_components: 6    # tuned
-  pos_weight: 1.0      # tuned; scale on standardized row/col before PCA
+  num_clusters: 11     # fixed a priori: MOVi-A has <=10 objects + background
+  pca_components: 3    # CV (C3 CV mBO-V 34.5 +- 0.5 over 5 folds)
+  pos_weight: 0.5      # CV; scale on standardized row/col before PCA
   pca_fit_frames: 2000 # random training frames used to fit the scaler + PCA
   kmeans_iters: 50
   linkage: ward
@@ -17,14 +18,14 @@ model:                 # L1-L4 (see slotcourse.models.video.ModelConfig)
   gru_hidden: 32
   iters_first: 3
   iters_next: 2
-  mask_ratio: 0.3      # tuned (L3, L4)
-  slot_penalty: 0.1    # tuned (L4)
+  mask_ratio: 0.3      # fixed a priori, not tuned (L3, L4)
+  slot_penalty: 0.1    # fixed a priori, not tuned (L4)
 
 train:
   lr: 1.0e-4           # as in Slot-BERT
   batch_size: 8
   window: 6            # train on 6-frame windows, evaluate on all 24
-  steps: 2000          # ~5 min per run on M3 16GB
+  steps: 2000          # chosen from an 8,000-step L2 validation curve (plateau after 2,000)
   grad_clip: 1.0
   log_every: 50
   val_every: 500

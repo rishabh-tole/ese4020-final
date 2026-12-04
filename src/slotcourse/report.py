@@ -27,7 +27,9 @@ from slotcourse.data.dataset import load_split  # noqa: E402
 log = logging.getLogger(__name__)
 
 LADDER = ("C1", "C1R", "C2", "C3", "L1", "L2", "L3", "L4")
-RUNGS = (("C1", "C2"), ("C1", "C3"), ("C3", "C1R"), ("C1", "L1"), ("L1", "L2"), ("C3", "L2"), ("L2", "L3"), ("L3", "L4"), ("C3", "L4"))
+# (a, b) rows report b - a. Every rung against the C1 baseline, then each rung against the one it builds on.
+RUNGS = (("C1", "C2"), ("C1", "C3"), ("C1", "L1"), ("C1", "L2"), ("C1", "L3"), ("C1", "L4"),
+         ("C1R", "C3"), ("L1", "L2"), ("L2", "L3"), ("L3", "L4"), ("C3", "L2"), ("C3", "L4"))
 TABLE_METRICS = ("fg_ari", "mbo_f", "mbo_v", "fg_ari_v")
 LENGTH_METHODS = ("C1", "C1R", "C3", "L1", "L2", "L3", "L4")  # plotted when available
 
@@ -82,16 +84,16 @@ def rung_table(scores: dict[str, dict[str, np.ndarray]], n_boot: int, length: in
 
 
 def length_plot(scores: dict[str, dict[str, np.ndarray]], lengths: list[int], out: Path, n_boot: int) -> None:
-    fig, ax = plt.subplots(figsize=(5, 3.5))
+    fig, ax = plt.subplots(figsize=(5, 3.6))
     for method in [m for m in LENGTH_METHODS if m in scores]:
         cis = [bootstrap_ci(scores[method][f"mbo_v_L{n}"], n_boot=n_boot) for n in lengths]
         means = [100 * c.mean for c in cis]
         err = [[100 * (c.mean - c.lo) for c in cis], [100 * (c.hi - c.mean) for c in cis]]
         ax.errorbar(lengths, means, yerr=err, marker="o", capsize=3, label=method)
-    ax.set_xlabel("evaluation length (frames)")
-    ax.set_ylabel("mBO-V (95% CI)")
+    ax.set_xlabel("evaluation length (frames)", fontsize=11)
+    ax.set_ylabel("test mBO-V ×100 (95% CI)", fontsize=11)
     ax.set_xticks(lengths)
-    ax.legend(frameon=False)
+    ax.legend(frameon=False, ncol=2, fontsize=9)
     ax.spines[["top", "right"]].set_visible(False)
     fig.tight_layout()
     fig.savefig(out, dpi=150)
@@ -101,7 +103,7 @@ def length_plot(scores: dict[str, dict[str, np.ndarray]], lengths: list[int], ou
 def overlays(score_dir: Path, split: str, out: Path, methods: tuple[str, ...] = LADDER,
              videos: tuple[int, ...] = (0, 1, 2), frames: tuple[int, ...] = (0, 8, 16, 23)) -> None:
     data = load_split(split)
-    available = [m for m in methods if (score_dir / f"{m if m.startswith('C') else m + '_seed0'}_labels.npy").exists()]
+    available = [m for m in methods if (score_dir / f"{m}_seed0_labels.npy").exists()]
     rows = ["input", "GT", *available]
     cmap = plt.get_cmap("tab20")
     fig, axes = plt.subplots(len(rows) * len(videos), len(frames), figsize=(1.6 * len(frames), 1.6 * len(rows) * len(videos)))
@@ -113,7 +115,7 @@ def overlays(score_dir: Path, split: str, out: Path, methods: tuple[str, ...] = 
             elif row == "GT":
                 imgs = cmap(seg % 20)
             else:
-                name = row if row.startswith("C") else f"{row}_seed0"
+                name = f"{row}_seed0"
                 lab = np.load(score_dir / f"{name}_labels.npy")[v]
                 imgs = 0.5 * video / 255.0 + 0.5 * cmap(lab % 20)[..., :3]
             for fi, f in enumerate(frames):
@@ -133,7 +135,7 @@ def overlays(score_dir: Path, split: str, out: Path, methods: tuple[str, ...] = 
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(message)s")
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--split", choices=["val", "test"], default="test")
+    p.add_argument("--split", choices=["val", "test", "heldout"], default="heldout")
     p.add_argument("--bootstrap", type=int, default=1000)
     args = p.parse_args()
     score_dir = RESULTS_DIR / "scores" / args.split

@@ -3,7 +3,9 @@
 Splits (fixed, seeded):
     train - official train videos minus the held-out validation set
     val   - VAL_HOLDOUT official train videos, used only for model selection
-    test  - the 250 official validation videos, scored once at the end
+    test  - the 250 official validation videos (seen in the first draft; reported as a dev set)
+    heldout - ~600 fresh videos from official train shards 480-511, never downloaded before the
+              protocol was frozen; the primary test set, scored once at the end
 """
 
 from __future__ import annotations
@@ -17,7 +19,8 @@ from torch.utils.data import Dataset
 
 from slotcourse.config import DATA_DIR, SPLIT_SEED, VAL_HOLDOUT
 
-SPLITS = ("train", "val", "test")
+SPLITS = ("train", "val", "test", "heldout")
+STEMS = {"train": "train", "val": "train", "test": "validation", "heldout": "heldout"}
 
 
 @dataclass(frozen=True)
@@ -54,13 +57,13 @@ def split_indices(n_train_file: int, seed: int = SPLIT_SEED) -> dict[str, np.nda
 def load_split(split: str, data_dir: Path = DATA_DIR, limit: int | None = None) -> VideoArrays:
     if split not in SPLITS:
         raise ValueError(f"Unknown split {split!r}; expected one of {SPLITS}")
-    stem = "validation" if split == "test" else "train"
+    stem = STEMS[split]
     vpath, spath = data_dir / f"{stem}_video.npy", data_dir / f"{stem}_seg.npy"
     if not vpath.exists():
         raise FileNotFoundError(f"{vpath} missing - run `python -m slotcourse.data.prepare` first")
     video = np.load(vpath, mmap_mode="r")
     seg = np.load(spath, mmap_mode="r")
-    idx = np.arange(len(video)) if split == "test" else split_indices(len(video))[split]
+    idx = split_indices(len(video))[split] if stem == "train" else np.arange(len(video))
     if limit is not None:
         idx = idx[:limit]
     return VideoArrays(video=video, seg=seg, indices=idx)

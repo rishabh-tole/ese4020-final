@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 from typing import Any
 
 import numpy as np
@@ -9,10 +10,18 @@ import torch
 
 from slotcourse.baselines.hierarchical import hierarchical_frames
 from slotcourse.baselines.kmeans import kmeans_frames, temporal_kmeans
-from slotcourse.features import PCAFeatures, labels_to_pixels, patch_features, sample_features
+from slotcourse.features import (
+    PCAFeatures,
+    labels_to_pixels,
+    patch_features,
+    sample_features,
+)
 
 
 def pick_device() -> torch.device:
+    forced = os.environ.get("SLOTCOURSE_DEVICE")  # e.g. "cpu" to train beside an MPS run
+    if forced:
+        return torch.device(forced)
     if torch.backends.mps.is_available():
         return torch.device("mps")
     if torch.cuda.is_available():
