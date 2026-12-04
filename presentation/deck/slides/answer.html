@@ -1,0 +1,11 @@
+<section id="answer" class="dark">
+<p class="eyebrow">The answer</p>
+<h2>Only one idea helps: carrying information across frames, and K-means does it best</h2>
+<div class="row">
+<div class="card in" style="--i:0;background:#22303A;border-top-color:#F2A65A"><h3 style="color:#F5F3EE">What held</h3><p class="body" style="color:#C9D2D8">Linking frames: +31 mBO-V for K-means, +24 for slots. Temporal K-means beats oracle relinking.</p></div>
+<div class="card in" style="--i:1;background:#22303A;border-top-color:#F2A65A"><h3 style="color:#F5F3EE">What didn’t</h3><p class="body" style="color:#C9D2D8">Learned bottleneck, masked BiGRU and slot penalty. No learned rung beats temporal K-means.</p></div>
+<div class="card in" style="--i:2;background:#22303A;border-top-color:#F2A65A"><h3 style="color:#F5F3EE">Limits</h3><p class="body" style="color:#C9D2D8">Synthetic, flat colours, 64×64. Tiny models (~0.1M). Mask ratio and penalty not tuned.</p></div>
+</div>
+<aside>RISHABH (3:55–4:40, ~85 words)
+So, our answer: of Slot-BERT’s ideas, only one helps, carrying information across frames, and on MOVi-A a non-learned version of it does it best. Three limits. MOVi-A is synthetic with flat colors, so color and position already separate objects. Our models are tiny and trained briefly. And we fixed the mask ratio and penalty strength in advance instead of tuning them. Takeaway: on simple data, temporal K-means is the baseline a learned object-centric model should have to beat. Thanks for watching.</aside>
+</section>

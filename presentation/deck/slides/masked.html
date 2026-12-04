@@ -1,0 +1,13 @@
+<section id="masked">
+<p class="eyebrow">Finding 3 · the last two ideas</p>
+<h2>Masked bidirectional reasoning doesn’t help, and the slot penalty hurts</h2>
+<div class="row">
+<div class="card in" style="--i:0"><p class="tag">L3 − L2 · masked BiGRU</p><h3>−1.4 mBO-V</h3><p class="body">[−1.7, −1.1]. A GRU over each slot’s track, 30% of frames hidden in training. Slightly worse.</p></div>
+<div class="card in" style="--i:1"><p class="tag">L4 − L3 · slot penalty</p><h3>−10.9 mBO-V</h3><p class="body">[−11.4, −10.3]. Slots pushed apart tile the floor and cut through objects. Not a device effect: GPU rerun matches.</p></div>
+<div class="card hot in" style="--i:2"><p class="tag">L4 · course Slot-BERT</p><h3>Beats C1, loses to C3</h3><p class="body">vs C1: +11.2 [10.9, 11.6]<br>vs C3: −20.0 [−20.7, −19.4]</p></div>
+</div>
+<div class="spacer"></div>
+<p class="small">Held-out test, 606 videos, 3 seeds. Mask ratio 0.3 and penalty λ = 0.1 fixed in advance, not tuned.</p>
+<aside>RISHABH (3:25–3:55, ~70 words)
+I built the last two ideas. L3 runs a bidirectional GRU along each slot’s track, with some frames hidden in training so it has to fill them in from both sides. That changes video overlap by minus 1.4, slightly worse. L4 adds a penalty pushing slots apart, our course Slot-BERT, and that costs another 11 points. So it beats per-frame K-means by 11, but loses to temporal K-means by 20.</aside>
+</section>

@@ -1,0 +1,18 @@
+<section id="table" class="alt">
+<p class="eyebrow">The full ladder</p>
+<h2>Best row: zero parameters, under two minutes on a CPU</h2>
+<table class="res">
+<tr><th style="width:30%">Rung</th><th style="width:17%">FG-ARI</th><th style="width:17%">mBO-F</th><th style="width:18%">mBO-V</th><th style="width:18%">Cost</th></tr>
+<tr><td>C1 K-means (baseline)</td><td>43.4 ±0.8</td><td>38.8 ±0.6</td><td>3.0 ±0.1</td><td>0 / 1.7 min</td></tr>
+<tr><td>C1R oracle-linked †</td><td>43.4 ±0.8</td><td>38.8 ±0.6</td><td>29.9 ±0.8</td><td>0 / 1.8 min</td></tr>
+<tr><td>C2 Ward</td><td>44.3 ±0.9</td><td>40.2 ±0.7</td><td>3.0 ±0.1</td><td>0 / 2.1 min</td></tr>
+<tr style="background:#F7E3D2"><td>C3 temporal K-means</td><td>44.0 ±1.0</td><td>40.0 ±0.8</td><td>34.2 ±0.8</td><td>0 / 1.4 min</td></tr>
+<tr><td>L1 slot autoencoder</td><td>43.6 ±1.0</td><td>32.3 ±0.6</td><td>2.6 ±0.1</td><td>88k / 9.9 min</td></tr>
+<tr><td>L2 + recurrence</td><td>43.2 ±1.2</td><td>31.4 ±0.7</td><td>26.4 ±0.7</td><td>88k / 8.6 min</td></tr>
+<tr><td>L3 + masked BiGRU</td><td>38.0 ±1.0</td><td>29.9 ±0.7</td><td>25.1 ±0.7</td><td>103k / 9.0 min</td></tr>
+<tr><td>L4 + slot penalty</td><td>27.1 ±1.2</td><td>16.5 ±0.5</td><td>14.2 ±0.4</td><td>103k / 27.7 min ‡</td></tr>
+</table>
+<p class="small">Held-out test, 606 videos, 3 seeds. ± = half-width of 95% bootstrap interval. † uses ground truth. ‡ trained on CPU.</p>
+<aside>ARCHISA (3:05–3:25, ~45 words)
+Here’s the whole ladder on the held-out test set. The only big moves on mBO-V come from linking frames. And the best row, temporal K-means, has zero parameters and runs in under two minutes on a CPU, while each learned run needs about a hundred thousand parameters and close to ten minutes of GPU time. Rishabh?</aside>
+</section>

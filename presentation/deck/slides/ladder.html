@@ -1,0 +1,15 @@
+<section id="ladder" class="alt">
+<p class="eyebrow">What we did</p>
+<h2>A ladder: each rung adds one idea, built from course methods</h2>
+<div class="ladder">
+<div class="rung in" style="--i:0"><p class="id base">C1</p><p class="what">K-means on each frame alone</p><p class="idea">Course baseline</p></div>
+<div class="rung in" style="--i:1"><p class="id">C3</p><p class="what">K-means warm-started from the previous frame</p><p class="idea">Linking, no learning</p></div>
+<div class="rung in" style="--i:2"><p class="id">L1</p><p class="what">MLP → soft K-means slots → decoder</p><p class="idea">Idea 1 · slot attention → soft K-means</p></div>
+<div class="rung in" style="--i:3"><p class="id">L2</p><p class="what">L1 + slots carried frame to frame</p><p class="idea">Idea 2 · recurrence</p></div>
+<div class="rung in" style="--i:4"><p class="id">L3</p><p class="what">L2 + masked bidirectional GRU</p><p class="idea">Idea 3 · transformer → BiGRU</p></div>
+<div class="rung in" style="--i:5"><p class="id">L4</p><p class="what">L3 + slot-similarity penalty</p><p class="idea">Our course-built Slot-BERT</p></div>
+</div>
+<aside>RISHABH (0:40–1:05, ~55 words)
+Slot attention and transformers aren’t in our course, so we swap each for its nearest course method: soft K-means instead of slot attention, a bidirectional GRU instead of the transformer, and a ridge-style penalty for the contrastive loss. Then we climb a ladder where each rung adds exactly one idea, so every step answers one question. Rayna?
+[Also shown in the paper: C2, Ward clustering, a per-frame sanity check.]</aside>
+</section>

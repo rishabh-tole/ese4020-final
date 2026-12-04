@@ -1,0 +1,13 @@
+<section id="learned">
+<p class="eyebrow">Finding 2</p>
+<h2>Learned slots help only once they carry across frames, and still trail C3</h2>
+<div class="row">
+<div class="card in" style="--i:0"><p class="tag">L1 − C1 · learning alone</p><h3>No gain</h3><p class="body">mBO-V −0.3 [−0.4, −0.3]<br>mBO-F −6.5 [−6.8, −6.2]<br>FG-ARI +0.1 [−0.3, 0.6], a tie</p></div>
+<div class="card in" style="--i:1"><p class="tag">L2 − L1 · add recurrence</p><h3>Big gain</h3><p class="body">mBO-V +23.8 [23.1, 24.5]<br>L2 mBO-V 26.4 [25.7, 27.1]<br>3 seeds: 25.2 / 26.6 / 27.5</p></div>
+<div class="card hot in" style="--i:2"><p class="tag">L2 − C3 · vs temporal K-means</p><h3>Still behind</h3><p class="body">mBO-V −7.8 [−8.4, −7.3]<br>mBO-F −8.6 [−9.1, −8.1]<br>Seed SD 1.2 ≪ 8-point gap</p></div>
+</div>
+<div class="spacer"></div>
+<p class="small">Held-out test, 606 videos. L1/L2: 88k parameters, 2,000 steps, K = 11 slots, same as K-means.</p>
+<aside>ARCHISA (2:20–3:05, ~95 words)
+I’m Archisa. Next: does learning help? L1 is a slot autoencoder. An MLP encodes each patch, soft K-means groups the patches into slots, and a decoder rebuilds the frame from those slots. With the same eleven segments as K-means, it doesn’t help: video overlap is flat and best overlap drops six and a half points. L2 carries the slots across frames, and mBO-V jumps by 24 points. But it still lands 8 points below temporal K-means, and the three seeds differ by only about one point, so that gap is real.</aside>
+</section>

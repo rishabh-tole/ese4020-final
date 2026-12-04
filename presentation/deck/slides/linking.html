@@ -1,0 +1,13 @@
+<section id="linking" class="alt">
+<p class="eyebrow">Finding 1</p>
+<h2>Linking frames is what matters, and K-means does it for free</h2>
+<div class="row" style="align-items:flex-start">
+<div class="card in" style="--i:0"><p class="big blue">3.0</p><h3>C1 · per-frame K-means</h3><p class="body">mBO-V [2.9, 3.0]. Segment IDs are random from frame to frame.</p></div>
+<div class="card hot in" style="--i:1"><p class="big accent">34.2</p><h3>C3 · warm-started K-means</h3><p class="body">mBO-V [33.5, 35.0]. Gain over C1: +31.3 [30.5, 32.0].</p></div>
+<div class="card in" style="--i:2"><p class="big blue">29.9</p><h3>C1R · oracle linking</h3><p class="body">C1’s segments relinked with true masks [29.1, 30.6]. C3 − C1R: +4.4 [4.0, 4.8].</p></div>
+</div>
+<div class="spacer"></div>
+<p class="small">Held-out test, 606 videos, 24 frames, 3 seeds. Scores ×100, 95% bootstrap intervals, paired differences.</p>
+<aside>RAYNA (1:40–2:20, ~85 words)
+First finding. Our baseline, K-means on each frame alone, scores 3 on mBO-V, because segment IDs are random from frame to frame. Just starting each frame’s K-means from the previous frame’s centroids lifts that to 34.2, a gain of 31 points whose interval is far from zero. For scale, an oracle that relinks the K-means segments using the true masks gets only 29.9, because warm starts also improve the segments themselves. So a free, unlearned linking rule beats perfect relinking. Archisa?</aside>
+</section>

@@ -1,0 +1,13 @@
+<section id="setup">
+<p class="eyebrow">What we check against</p>
+<h2>Known truth, and a fresh test set scored exactly once</h2>
+<div class="row">
+<div class="card in" style="--i:0"><h3>MOVi-A simulation</h3><p class="body">24-frame videos of 3–10 shapes with exact object masks. 64×64, 1,024 patches per frame, same input and K = 11 segments for every rung.</p></div>
+<div class="card in" style="--i:1"><h3>606 fresh videos</h3><p class="body">Downloaded only after every choice was frozen and committed. Code refuses to score any rung twice. Settings chosen by 5-fold CV inside training videos.</p></div>
+<div class="card hot in" style="--i:2"><h3>Error bars</h3><p class="body">3 seeds per rung. 95% bootstrap interval over the 606 videos. Rung vs rung: paired on the same videos.</p></div>
+</div>
+<div class="spacer"></div>
+<p class="small">Masks are used only for scoring and model selection, never for training.</p>
+<aside>RAYNA (1:05–1:40, ~85 words)
+I’m Rayna. MOVi-A is a simulation, so we know the exact object masks. Every method sees the same input, 1,024 small patches per frame, and gets the same number of segments, eleven. We tuned settings by five-fold cross-validation inside the training videos. Then we froze everything, committed it, and only then downloaded 606 fresh test videos, scored exactly once. Every number is averaged over three seeds with a bootstrap interval, and comparisons are paired on the same videos.</aside>
+</section>

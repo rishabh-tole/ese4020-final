@@ -1,0 +1,13 @@
+<section id="question">
+<p class="eyebrow">The question</p>
+<h2>Slot-BERT finds objects in video without labels, using three ideas</h2>
+<div class="row">
+<div class="card in" style="--i:0"><p class="tag">1 · Slots</p><h3>Learned clustering bottleneck</h3><p class="body">A few slots compete for image patches.</p></div>
+<div class="card in" style="--i:1"><p class="tag">2 · Recurrence</p><h3>Carry slots across frames</h3><p class="body">Frame t starts from frame t−1’s slots.</p></div>
+<div class="card in" style="--i:2"><p class="tag">3 · Masked BiGRU</p><h3>Reason over time, both ways</h3><p class="body">Predict masked frames from their neighbours.</p></div>
+</div>
+<div class="spacer"></div>
+<p class="lede"><b style="color:#172026">Do they beat plain K-means?</b> An idea counts only if it raises video-level overlap (mBO-V) and its paired 95% bootstrap interval excludes zero.</p>
+<aside>RISHABH (0:10–0:40, ~75 words)
+Slot-BERT is a recent model that finds objects in video with no labels. It rests on three ideas, a learned clustering bottleneck called slots, carrying those slots from frame to frame, and masked bidirectional reasoning over time, plus a penalty that keeps slots apart. Our question: rebuilt from course methods, do these ideas improve unsupervised object segmentation over plain K-means? Our yardstick is video-level mean best overlap, mBO-V, and an idea only counts if its paired bootstrap interval excludes zero.</aside>
+</section>
