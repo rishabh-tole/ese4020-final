@@ -31,7 +31,7 @@
 \title{Do Slot-BERT's Ideas Improve Unsupervised Object\\Segmentation of MOVi-A Videos over K-means?}
 
 \author{Archisa Arora \quad Rishabh Tole \quad Rayna Budigelli \\ ESE 4020, University of Pennsylvania \\[2pt]
-\textbf{Video:} \url{https://VIDEO-LINK-HERE} \\
+\textbf{Video:} {\small\url{https://drive.google.com/file/d/1dDLmMUGJyCBpeIGUycO-e0MKHLXt0gFw/view}} \\
 \textbf{Code:} \url{https://github.com/rishabh-tole/ese4020-final}}
 
 \begin{document}
@@ -43,7 +43,8 @@ Slot-BERT segments objects in video without labels by combining three ideas: a l
 slots apart. We ask one question: \emph{rebuilt from methods taught in our course, does each idea raise video-level
 mean best overlap (mBO-V) on MOVi-A beyond its 95\% paired bootstrap interval, starting from per-frame K-means?}
 We climb a ladder that adds one idea per rung, tune every choice inside the training videos, and score each rung
-(3 seeds) once on \Nheld\ fresh held-out videos. Only carrying information across frames helps: it adds
+(3 seeds) once on \Nheld\ fresh held-out videos. At our model size (88--103k parameters) and training budget
+(2,000 steps), only carrying information across frames helps: it adds
 \D{L1}{L2}{mbo_v} mBO-V to the slot model and \D{C1}{C3}{mbo_v} to K-means. The learned bottleneck
 (\D{C1}{L1}{mbo_v}), the masked bidirectional GRU (\D{L2}{L3}{mbo_v}) and the slot penalty (\D{L3}{L4}{mbo_v}) do
 not. Our full course-built Slot-BERT beats per-frame K-means (\D{C1}{L4}{mbo_v}) but is far below K-means warm-started
@@ -187,9 +188,10 @@ pixels and PCA.
 mBO-V by \D{L2}{L3}{mbo_v} over L2, a small decrease whose interval excludes zero, and lowers FG-ARI by
 \D{L2}{L3}{fg_ari}. L4 lowers mBO-V by a further \D{L3}{L4}{mbo_v}. L4 was trained on the CPU and the other learned
 rungs on the Apple GPU (Section~\ref{sec:limits}); an extra L4 run on the GPU gives validation mBO-V \Dev{mps}
-against \Dev{cpu} on the CPU (difference \Dev{mps@cpu}, includes zero), so the drop comes from the penalty, not the
-device (Appendix~\ref{app:device}). In Figure~\ref{fig:overlays}, L4's segments are large smooth regions that tile the
-floor and cut through objects: pushing slots apart in key space spreads them over the background.
+against \Dev{cpu} on the CPU (difference \Dev{mps@cpu}, includes zero), so the device is unlikely to explain the
+drop (Appendix~\ref{app:device}). In Figure~\ref{fig:overlays}, L4's segments are large smooth regions that tile the
+floor and cut through objects, likely because pushing slots apart in key space spreads them over the background
+(we did not test this).
 
 \textbf{The full course-built Slot-BERT beats per-frame K-means but not temporal K-means.} L4 $-$ C1 is
 \D{C1}{L4}{mbo_v}, a gain that comes from the recurrence step (L1 $\to$ L2); L4 $-$ C3 is \D{C3}{L4}{mbo_v} and the best learned rung, L2, is
@@ -225,13 +227,14 @@ supervised even though the methods are not. The dev set was seen in our first dr
 not compare with published MOVi numbers, as input, model size and budget differ.
 
 \section{Conclusion}
-\textbf{Answer.} Rebuilt from course methods and scored once on \Nheld\ held-out MOVi-A videos, only one of
+\textbf{Answer.} Rebuilt from course methods at our model size and training budget, and scored once on \Nheld\
+held-out MOVi-A videos, only one of
 Slot-BERT's ideas raises mBO-V beyond its 95\% interval: carrying information across frames (\D{L1}{L2}{mbo_v} for
 slots, \D{C1}{C3}{mbo_v} for K-means). The learned bottleneck (\D{C1}{L1}{mbo_v}) and masked bidirectional reasoning
 (\D{L2}{L3}{mbo_v}) do not help, and the slot penalty hurts (\D{L3}{L4}{mbo_v}). The full course Slot-BERT beats
 per-frame K-means (\D{C1}{L4}{mbo_v}) but not K-means warm-started from the previous frame
-(\D{C3}{L4}{mbo_v}). On simple synthetic video like MOVi-A, temporal K-means is the baseline a learned
-object-centric model should have to beat.
+(\D{C3}{L4}{mbo_v}). On MOVi-A at this scale, temporal K-means is the baseline a learned object-centric model
+should have to beat; whether that holds for larger models or real video is untested.
 
 \begin{ack}
 \textbf{Contributions.} Rayna Budigelli: data pipeline, patch features, PCA, clustering rungs C1--C3, metrics and

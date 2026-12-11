@@ -68,4 +68,4 @@ So, our answer: of Slot-BERT’s ideas, only one helps, carrying information acr
 ## Recording checklist
 
 - Each speaker reads their block once with a timer; trim if over budget.
-- Upload as unlisted YouTube or Panopto; paste the link into `paper/paper.tex` (replace `VIDEO-LINK-HERE`) and rebuild the PDF.
+- Upload as unlisted YouTube or Panopto; paste the link into `paper/paper.tex` (replace the Video URL in the author block) and rebuild the PDF.

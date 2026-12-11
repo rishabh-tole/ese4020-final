@@ -16,8 +16,12 @@ class Interval:
     def excludes_zero(self) -> bool:
         return self.lo > 0 or self.hi < 0
 
-    def fmt(self, scale: float = 100.0, digits: int = 1) -> str:
+    def fmt(self, scale: float = 100.0, digits: int = 1, max_digits: int = 3) -> str:
+        """Mean [lo, hi]; adds decimals while a nonzero bound would print as 0.0, so its sign stays visible."""
         m, lo, hi = (round(v * scale, digits) for v in (self.mean, self.lo, self.hi))
+        hides_sign = any(r == 0 and v != 0 for r, v in ((lo, self.lo), (hi, self.hi)))
+        if hides_sign and digits < max_digits:
+            return self.fmt(scale, digits + 1, max_digits)
         return f"{m:.{digits}f} [{lo:.{digits}f}, {hi:.{digits}f}]"
 
 
